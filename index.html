@@ -1,0 +1,2752 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <title>راهنمای نوورودها | دانشگاه بین‌المللی امام خمینی (ره)</title>
+
+  <!-- فونت وزیرمتن برای تایپوگرافی مدرن فارسی -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Vazirmatn', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#eff6ff',
+              100: '#dbeafe',
+              200: '#bfdbfe',
+              500: '#3b82f6',
+              600: '#2563eb',
+              700: '#1d4ed8',
+              900: '#1e3a8a',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- آیکون‌های Lucide (نسخه ثابت برای جلوگیری از ریسک تغییر ناگهانی CDN) -->
+  <script src="https://unpkg.com/lucide@0.460.0"></script>
+
+  <style>
+    body {
+      font-family: 'Vazirmatn', sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* اسکرول‌بار مینیمال */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(148, 163, 184, 0.4);
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(100, 116, 139, 0.7);
+    }
+
+    /* انیمیشن نرم تغییر تب‌ها */
+    .fade-in {
+      animation: fadeIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* افکت نقشه تعاملی */
+    .map-building {
+      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+      cursor: pointer;
+    }
+    .map-building:hover {
+      filter: brightness(1.08) drop-shadow(0 8px 16px rgba(37, 99, 235, 0.32));
+    }
+    .map-building.active rect,
+    .map-building.active circle,
+    .map-building.active path {
+      stroke: #f59e0b;
+      stroke-width: 3.5px;
+      filter: drop-shadow(0 0 14px rgba(245, 158, 11, 0.55));
+    }
+    @keyframes pinBounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+    .map-pin-bounce {
+      animation: pinBounce 1.4s ease-in-out infinite;
+    }
+
+    /* پلاک خودرو ایران */
+    .iran-plate {
+      display: inline-flex;
+      align-items: stretch;
+      border: 1.5px solid #1e293b;
+      border-radius: 6px;
+      overflow: hidden;
+      background: #facc15;
+      color: #0f172a;
+      font-weight: 800;
+      font-size: 0.78rem;
+      direction: ltr;
+      line-height: 1;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.08);
+    }
+    .iran-plate-flag {
+      background: #1d4ed8;
+      color: #ffffff;
+      padding: 3px 4px;
+      font-size: 0.55rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      font-weight: 700;
+    }
+    .iran-plate-main {
+      padding: 4px 7px;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      letter-spacing: 0.5px;
+    }
+    .iran-plate-city {
+      border-left: 1.5px solid #1e293b;
+      padding: 2px 5px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.68rem;
+    }
+
+    /* مخفی‌سازی اسکرول‌بار افقی تب‌ها در موبایل */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-300 min-h-screen flex flex-col">
+
+  <!-- نوار ناوبری شیشه‌ای بالا -->
+  <header class="sticky top-0 z-40 backdrop-blur-xl bg-white/80 dark:bg-slate-950/80 border-b border-slate-200/70 dark:border-slate-800/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 gap-3">
+        <!-- لوگو و عنوان -->
+        <button onclick="switchTab('home')" class="flex items-center gap-3 text-right group focus:outline-none">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-600 to-indigo-700 text-white flex items-center justify-center shadow-md shadow-blue-500/20 group-hover:scale-105 transition-transform">
+            <i data-lucide="graduation-cap" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <div class="font-extrabold text-sm sm:text-base tracking-tight text-slate-900 dark:text-white leading-tight">
+              دانشگاه بین‌المللی امام خمینی (ره)
+            </div>
+            <div class="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400 font-medium">
+              پرتال جامع نوورودها • انجمن علمی ریاضی
+            </div>
+          </div>
+        </button>
+
+        <!-- منوی دسکتاپ -->
+        <nav class="hidden lg:flex items-center gap-1 bg-slate-100/80 dark:bg-slate-900/90 p-1 rounded-2xl border border-slate-200/60 dark:border-slate-800" id="desktop-nav">
+          <!-- داینامیک -->
+        </nav>
+
+        <!-- دکمه‌های ابزار (حالت شب / منوی موبایل) -->
+        <div class="flex items-center gap-2">
+          <button onclick="toggleTheme()" aria-label="تغییر تم" class="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-900 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-800 transition-colors border border-slate-200/60 dark:border-slate-800">
+            <i data-lucide="moon" class="w-4 h-4 block dark:hidden"></i>
+            <i data-lucide="sun" class="w-4 h-4 hidden dark:block text-amber-400"></i>
+          </button>
+          <button onclick="toggleMobileMenu()" aria-label="منو" class="lg:hidden p-2.5 rounded-xl bg-slate-100 dark:bg-slate-900 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-800 transition-colors border border-slate-200/60 dark:border-slate-800">
+            <i data-lucide="menu" class="w-5 h-5" id="mobile-menu-icon"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- نوار دسترسی سریع موبایل/تبلت -->
+      <div class="lg:hidden flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-2.5 pt-0.5" id="mobile-pills-nav">
+        <!-- داینامیک -->
+      </div>
+    </div>
+
+    <!-- منوی کشویی موبایل -->
+    <div id="mobile-drawer" class="hidden lg:hidden border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 px-4 py-3 space-y-1 shadow-xl">
+      <!-- داینامیک -->
+    </div>
+  </header>
+
+  <!-- محتوای اصلی اپلیکیشن -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10">
+
+    <!-- ==================== ۱. خانه و پیام خیرمقدم ==================== -->
+    <section id="tab-home" class="tab-section fade-in space-y-10">
+      <!-- بنر خیرمقدم مینیمال -->
+      <div class="relative overflow-hidden rounded-3xl bg-gradient-to-bl from-slate-900 via-blue-950 to-indigo-950 text-white p-6 sm:p-10 lg:p-12 shadow-2xl shadow-blue-950/15 border border-white/10">
+        <div class="absolute inset-0 opacity-10 pointer-events-none" style="background-image: radial-gradient(#93c5fd 1px, transparent 1px); background-size: 24px 24px;"></div>
+        <div class="absolute -left-20 -bottom-20 w-72 h-72 bg-blue-500/20 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute -right-10 -top-10 w-60 h-60 bg-teal-400/15 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="relative z-10 flex flex-col-reverse lg:flex-row lg:items-center lg:justify-between gap-8">
+          <div class="max-w-3xl space-y-5">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/15 text-xs sm:text-sm font-medium text-blue-100">
+              <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+              خوش آمدید به دانشگاه بین‌المللی امام خمینی (ره)
+            </div>
+
+            <h1 class="text-2xl sm:text-4xl lg:text-5xl font-black tracking-tight leading-snug">
+              شروع یک فصل تازه در <span class="text-transparent bg-clip-text bg-gradient-to-l from-blue-300 to-teal-200">دانشگاه بین‌المللی</span>
+            </h1>
+
+            <p class="text-sm sm:text-base text-slate-300 leading-relaxed max-w-2xl">
+              ورودت به جمع دانشجویان دانشگاه بین‌المللی امام خمینی (ره) و دانشکده علوم پایه رو تبریک می‌گیم!
+              اینجا همه‌چیز رو خیلی ساده، مرتب و یکجا برات آماده کردیم؛ از نقشه تعاملی دانشگاه و لیست سرویس‌ها گرفته تا راهنمای کامل انتخاب واحد، رزرو غذا، سوالات گلستان و آشنایی با اساتید و انجمن علمی.
+            </p>
+
+            <div class="flex flex-wrap gap-3 pt-2">
+              <button onclick="switchTab('map')" class="inline-flex items-center gap-2 px-5 py-3 rounded-2xl bg-white text-slate-900 font-bold text-sm hover:bg-blue-50 transition-all shadow-lg shadow-black/20">
+                <i data-lucide="map-pinned" class="w-4 h-4 text-blue-600"></i>
+                نقشه تعاملی و سه‌بعدی
+              </button>
+              <button onclick="switchTab('guide')" class="inline-flex items-center gap-2 px-5 py-3 rounded-2xl bg-white/10 hover:bg-white/20 text-white font-semibold text-sm backdrop-blur-md border border-white/15 transition-all">
+                <i data-lucide="play-circle" class="w-4 h-4 text-teal-300"></i>
+                آموزش انتخاب واحد و غذا
+              </button>
+              <button onclick="switchTab('commute')" class="inline-flex items-center gap-2 px-5 py-3 rounded-2xl bg-white/10 hover:bg-white/20 text-white font-semibold text-sm backdrop-blur-md border border-white/15 transition-all">
+                <i data-lucide="bus" class="w-4 h-4 text-amber-300"></i>
+                سرویس‌های رفت‌وآمد
+              </button>
+            </div>
+          </div>
+
+          <!-- نماد رسمی انجمن علمی ریاضی -->
+          <div class="shrink-0 flex justify-center lg:justify-end">
+            <div class="w-36 h-36 sm:w-44 sm:h-44 lg:w-52 lg:h-52 rounded-3xl bg-white/95 backdrop-blur-md p-3.5 sm:p-4 shadow-2xl shadow-black/30 border border-white/40 flex items-center justify-center">
+              <img
+                src="./logo.webp"
+                alt="نماد انجمن علمی ریاضی دانشگاه بین‌المللی امام خمینی (ره)"
+                data-lstep="0"
+                decoding="async"
+                onerror="handleLogoError(this)"
+                class="w-full h-full object-contain"
+              />
+              <div class="hidden flex-col items-center justify-center text-slate-800 text-center gap-1.5">
+                <i data-lucide="sigma" class="w-12 h-12 text-blue-700"></i>
+                <span class="text-[11px] font-black">انجمن علمی ریاضی</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- لینک‌های پرکاربرد دانشگاه -->
+      <div class="space-y-4">
+        <div class="flex items-center justify-between">
+          <div>
+            <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white flex items-center gap-2">
+              <i data-lucide="link-2" class="w-5 h-5 text-blue-600"></i>
+              لینک‌های پرکاربرد و سامانه‌ها
+            </h2>
+            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-0.5">دسترسی سریع به سامانه‌های رسمی که در طول ترم هر روز باهاشون کار داری</p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <a href="https://golestan.ikiu.ac.ir/" target="_blank" rel="noopener noreferrer" class="group p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 hover:border-blue-500/60 hover:shadow-xl hover:shadow-blue-500/5 transition-all flex flex-col justify-between gap-4">
+            <div class="flex items-start justify-between">
+              <div class="w-11 h-11 rounded-xl bg-blue-50 dark:bg-blue-950/60 text-blue-600 dark:text-blue-400 flex items-center justify-center group-hover:scale-110 transition-transform">
+                <i data-lucide="layout-grid" class="w-5 h-5"></i>
+              </div>
+              <i data-lucide="arrow-up-left" class="w-4 h-4 text-slate-400 group-hover:text-blue-600 group-hover:-translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"></i>
+            </div>
+            <div>
+              <h3 class="font-bold text-slate-900 dark:text-white">سامانه آموزشی گلستان</h3>
+              <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">انتخاب واحد، کارنامه، برنامه هفتگی و امور آموزشی</p>
+              <div class="text-[11px] font-mono text-blue-600 dark:text-blue-400 mt-2.5" dir="ltr">golestan.ikiu.ac.ir</div>
+            </div>
+          </a>
+
+          <a href="https://studentlife.ikiu.ac.ir/" target="_blank" rel="noopener noreferrer" class="group p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 hover:border-emerald-500/60 hover:shadow-xl hover:shadow-emerald-500/5 transition-all flex flex-col justify-between gap-4">
+            <div class="flex items-start justify-between">
+              <div class="w-11 h-11 rounded-xl bg-emerald-50 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400 flex items-center justify-center group-hover:scale-110 transition-transform">
+                <i data-lucide="utensils" class="w-5 h-5"></i>
+              </div>
+              <i data-lucide="arrow-up-left" class="w-4 h-4 text-slate-400 group-hover:text-emerald-600 group-hover:-translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"></i>
+            </div>
+            <div>
+              <h3 class="font-bold text-slate-900 dark:text-white">سامانه تغذیه و امور دانشجویی</h3>
+              <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">رزرو غذای سلف بهار (دختران) و باران (پسران)، شارژ حساب و امور رفاهی</p>
+              <div class="text-[11px] font-mono text-emerald-600 dark:text-emerald-400 mt-2.5" dir="ltr">studentlife.ikiu.ac.ir</div>
+            </div>
+          </a>
+
+          <a href="https://lms.ikiu.ac.ir/login/index.php" target="_blank" rel="noopener noreferrer" class="group p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 hover:border-indigo-500/60 hover:shadow-xl hover:shadow-indigo-500/5 transition-all flex flex-col justify-between gap-4">
+            <div class="flex items-start justify-between">
+              <div class="w-11 h-11 rounded-xl bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400 flex items-center justify-center group-hover:scale-110 transition-transform">
+                <i data-lucide="laptop" class="w-5 h-5"></i>
+              </div>
+              <i data-lucide="arrow-up-left" class="w-4 h-4 text-slate-400 group-hover:text-indigo-600 group-hover:-translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"></i>
+            </div>
+            <div>
+              <h3 class="font-bold text-slate-900 dark:text-white">سامانه آموزش مجازی (LMS)</h3>
+              <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">جزوه‌ها، تکالیف، کلاس‌های آنلاین و آزمون‌ها</p>
+              <div class="text-[11px] font-mono text-indigo-600 dark:text-indigo-400 mt-2.5" dir="ltr">lms.ikiu.ac.ir</div>
+            </div>
+          </a>
+
+          <a href="https://lib.ikiu.ac.ir/" target="_blank" rel="noopener noreferrer" class="group p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 hover:border-purple-500/60 hover:shadow-xl hover:shadow-purple-500/5 transition-all flex flex-col justify-between gap-4">
+            <div class="flex items-start justify-between">
+              <div class="w-11 h-11 rounded-xl bg-purple-50 dark:bg-purple-950/60 text-purple-600 dark:text-purple-400 flex items-center justify-center group-hover:scale-110 transition-transform">
+                <i data-lucide="library" class="w-5 h-5"></i>
+              </div>
+              <i data-lucide="arrow-up-left" class="w-4 h-4 text-slate-400 group-hover:text-purple-600 group-hover:-translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"></i>
+            </div>
+            <div>
+              <h3 class="font-bold text-slate-900 dark:text-white">کتابخانه مرکزی و دیجیتال</h3>
+              <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">جستجوی کتاب‌ها، پایان‌نامه‌ها و تمدید امانت</p>
+              <div class="text-[11px] font-mono text-purple-600 dark:text-purple-400 mt-2.5" dir="ltr">lib.ikiu.ac.ir</div>
+            </div>
+          </a>
+        </div>
+      </div>
+
+      <!-- دسترسی سریع به بخش‌های اصلی -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <button onclick="switchTab('faq')" class="text-right p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 hover:border-blue-500/50 transition-all flex items-center gap-4 group">
+          <div class="w-12 h-12 rounded-2xl bg-amber-50 dark:bg-amber-950/50 text-amber-600 dark:text-amber-400 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
+            <i data-lucide="help-circle" class="w-6 h-6"></i>
+          </div>
+          <div>
+            <h3 class="font-bold text-sm text-slate-900 dark:text-white">سوالات متداول گلستان</h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">گزارش ۲۷۲، برنامه هفتگی ۷۸ و معدل</p>
+          </div>
+        </button>
+
+        <button onclick="switchTab('faculty')" class="text-right p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 hover:border-blue-500/50 transition-all flex items-center gap-4 group">
+          <div class="w-12 h-12 rounded-2xl bg-blue-50 dark:bg-blue-950/50 text-blue-600 dark:text-blue-400 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
+            <i data-lucide="award" class="w-6 h-6"></i>
+          </div>
+          <div>
+            <h3 class="font-bold text-sm text-slate-900 dark:text-white">اساتید گروه ریاضی محض</h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">اطلاعات تماس و ایمیل ۱۱ عضو هیئت علمی</p>
+          </div>
+        </button>
+
+        <button onclick="switchTab('association')" class="text-right p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 hover:border-blue-500/50 transition-all flex items-center gap-4 group">
+          <div class="w-12 h-12 rounded-2xl bg-indigo-50 dark:bg-indigo-950/50 text-indigo-600 dark:text-indigo-400 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
+            <i data-lucide="users-round" class="w-6 h-6"></i>
+          </div>
+          <div>
+            <h3 class="font-bold text-sm text-slate-900 dark:text-white">ارتباط با انجمن علمی</h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">آشنایی با اعضای اصلی و راه‌های ارتباطی</p>
+          </div>
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== ۲. نقشه تعاملی دانشگاه، دانشکده و سه‌بعدی ==================== -->
+    <section id="tab-map" class="tab-section hidden fade-in space-y-6">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div>
+          <h2 class="text-xl sm:text-2xl font-black text-slate-900 dark:text-white flex items-center gap-2">
+            <i data-lucide="map-pinned" class="w-6 h-6 text-blue-600"></i>
+            نقشه تعاملی دانشگاه و دانشکده علوم پایه
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">
+            ساختمان‌ها را روی نقشه انتخاب کن یا وارد نمای ماهواره‌ای و سه‌بعدی گوگل شو.
+          </p>
+        </div>
+
+        <!-- دکمه‌های تغییر نمای نقشه -->
+        <div class="inline-flex items-center gap-1 p-1 rounded-2xl bg-slate-200/70 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 self-start">
+          <button onclick="switchMapMode('campus')" id="map-btn-campus" class="px-3.5 py-2 rounded-xl text-xs font-bold transition-all bg-white dark:bg-slate-800 text-blue-600 dark:text-blue-400 shadow-sm flex items-center gap-1">
+            <i data-lucide="map" class="w-3.5 h-3.5"></i>
+            نقشه پردیس
+          </button>
+          <button onclick="switchMapMode('science')" id="map-btn-science" class="px-3.5 py-2 rounded-xl text-xs font-bold transition-all text-slate-600 dark:text-slate-400 flex items-center gap-1">
+            <i data-lucide="building-2" class="w-3.5 h-3.5"></i>
+            دانشکده علوم پایه
+          </button>
+          <button onclick="switchMapMode('3d')" id="map-btn-3d" class="px-3.5 py-2 rounded-xl text-xs font-bold transition-all text-slate-600 dark:text-slate-400 flex items-center gap-1">
+            <i data-lucide="globe" class="w-3.5 h-3.5"></i>
+            گوگل مپ و سه‌بعدی
+          </button>
+        </div>
+      </div>
+
+      <!-- نمای ۱: نقشه برداری تعاملی کل دانشگاه -->
+      <div id="map-view-campus" class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <div class="lg:col-span-2 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 p-4 sm:p-6 shadow-sm overflow-hidden space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
+              <span class="text-xs font-bold text-slate-600 dark:text-slate-300">نقشه تعاملی پردیس دانشگاه (روی ساختمان‌ها کلیک کن)</span>
+            </div>
+            <div class="flex items-center gap-2 text-[11px] font-semibold">
+              <span class="px-2.5 py-1 rounded-full bg-blue-50 dark:bg-blue-950 text-blue-600 dark:text-blue-300">دانشکده‌ها</span>
+              <span class="px-2.5 py-1 rounded-full bg-orange-50 dark:bg-orange-950 text-orange-600 dark:text-orange-300">رفاهی و سلف</span>
+              <span class="px-2.5 py-1 rounded-full bg-emerald-50 dark:bg-emerald-950 text-emerald-600 dark:text-emerald-300">فضای سبز</span>
+            </div>
+          </div>
+
+          <div class="w-full overflow-x-auto rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-slate-100/70 dark:bg-slate-950">
+            <svg viewBox="0 0 1040 640" class="w-full h-auto min-w-[720px] select-none" id="campus-svg">
+              <defs>
+                <linearGradient id="grad-campus-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#f0f9ff" class="dark:[stop-color:#0b1220]" />
+                  <stop offset="100%" stop-color="#e0f2fe" class="dark:[stop-color:#0f172a]" />
+                </linearGradient>
+                <linearGradient id="grad-science" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#2563eb" />
+                  <stop offset="100%" stop-color="#1d4ed8" />
+                </linearGradient>
+                <linearGradient id="grad-eng" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#0284c7" />
+                  <stop offset="100%" stop-color="#0369a1" />
+                </linearGradient>
+                <linearGradient id="grad-dining" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#f97316" />
+                  <stop offset="100%" stop-color="#ea580c" />
+                </linearGradient>
+                <linearGradient id="grad-library" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#8b5cf6" />
+                  <stop offset="100%" stop-color="#6d28d9" />
+                </linearGradient>
+                <linearGradient id="grad-agri" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#16a34a" />
+                  <stop offset="100%" stop-color="#15803d" />
+                </linearGradient>
+                <filter id="card-shadow" x="-10%" y="-10%" width="125%" height="130%">
+                  <feDropShadow dx="0" dy="4" stdDeviation="4" flood-color="#0f172a" flood-opacity="0.16" />
+                </filter>
+                <pattern id="subtle-grid" width="28" height="28" patternUnits="userSpaceOnUse">
+                  <path d="M 28 0 L 0 0 0 28" fill="none" stroke="#94a3b8" stroke-opacity="0.12" stroke-width="1" />
+                </pattern>
+              </defs>
+
+              <!-- پس‌زمینه پردیس و گرید ظریف -->
+              <rect width="1040" height="640" fill="url(#grad-campus-bg)" />
+              <rect width="1040" height="640" fill="url(#subtle-grid)" />
+
+              <!-- محوطه سبز پردیس دانشگاه -->
+              <path d="M 42 78 L 950 184 L 912 566 L 42 566 Z" fill="#dcfce7" fill-opacity="0.55" stroke="#86efac" stroke-width="2" class="dark:fill-emerald-950/30 dark:stroke-emerald-900/60" />
+
+              <!-- آزادراه قزوین - زنجان -->
+              <g>
+                <path d="M 0 28 L 1040 142" stroke="#334155" stroke-width="24" />
+                <path d="M 0 28 L 1040 142" stroke="#f8fafc" stroke-width="2" stroke-dasharray="14 10" stroke-opacity="0.7" />
+                <rect x="405" y="61" width="225" height="23" rx="11.5" fill="#0f172a" fill-opacity="0.82" transform="rotate(6.3, 517, 72)" />
+                <text x="517" y="76" fill="#ffffff" font-size="10.5" font-weight="700" text-anchor="middle" transform="rotate(6.3, 517, 72)">آزادراه قزوین - زنجان (به سمت تهران →)</text>
+              </g>
+
+              <!-- بلوار غدیر -->
+              <g>
+                <path d="M 0 596 L 1040 596" stroke="#475569" stroke-width="24" />
+                <path d="M 0 596 L 1040 596" stroke="#e2e8f0" stroke-width="1.5" stroke-dasharray="12 10" stroke-opacity="0.6" />
+                <text x="520" y="600" fill="#f8fafc" font-size="11" font-weight="800" text-anchor="middle">بلوار غدیر  •  خیابان خلیج فارس جنوبی</text>
+              </g>
+
+              <!-- شبکه خیابان‌های داخلی پردیس -->
+              <g fill="none" stroke="#ffffff" stroke-linecap="round" stroke-linejoin="round" class="dark:stroke-slate-800">
+                <!-- حلقه بیرونی و خیابان شمالی -->
+                <path d="M 90 558 L 860 558 L 928 205 L 366 168 L 366 558" stroke-width="14" />
+                <!-- خیابان شمالی پشت احمدی روشن (مسیر دانشکده کشاورزی) -->
+                <path d="M 366 168 L 690 168" stroke-width="12" />
+                <!-- خیابان دانش (میدان شهدای گمنام به سمت کارگاه‌ها و انبار مرکزی) -->
+                <path d="M 569 262 L 916 276" stroke-width="11" />
+                <!-- خیابان قلم (سردر اصلی تا مسجد و میدان شهدای گمنام) -->
+                <path d="M 845 558 L 635 452 L 569 362 L 569 262" stroke-width="12" />
+                <!-- اتصال میدان ملل به مسجد و خیابان ورزش -->
+                <path d="M 378 342 L 522 362" stroke-width="10" />
+                <!-- حلقه غربی (میدان ملل، سلف‌ها و معاونت عمرانی) -->
+                <rect x="48" y="294" width="330" height="96" rx="48" stroke-width="10" />
+                <!-- خیابان درب ۲ تا خیابان ورزش -->
+                <path d="M 162 558 L 162 390" stroke-width="11" />
+              </g>
+
+              <!-- خطوط راهنمای وسط خیابان -->
+              <g fill="none" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="6 6" class="dark:stroke-slate-700">
+                <path d="M 90 558 L 860 558 L 928 205" />
+                <path d="M 366 168 L 366 558" />
+                <path d="M 845 558 L 635 452 L 569 362 L 569 262" />
+                <path d="M 569 262 L 916 276" />
+              </g>
+
+              <!-- قطب‌نما -->
+              <g transform="translate(975, 58)">
+                <circle cx="0" cy="0" r="24" fill="#ffffff" fill-opacity="0.9" stroke="#cbd5e1" stroke-width="1.5" class="dark:fill-slate-900 dark:stroke-slate-700" />
+                <polygon points="0,-16 5,0 0,-3 -5,0" fill="#ef4444" />
+                <polygon points="0,16 5,0 0,3 -5,0" fill="#94a3b8" />
+                <text x="0" y="-27" fill="#475569" font-size="10" font-weight="800" text-anchor="middle" class="dark:fill-slate-400">شمال</text>
+              </g>
+
+              <!-- پارکینگ‌ها -->
+              <g font-size="9" font-weight="800" text-anchor="middle">
+                <rect x="838" y="472" width="20" height="20" rx="5" fill="#1e293b" opacity="0.75" />
+                <text x="848" y="485" fill="#ffffff">P</text>
+                <rect x="526" y="400" width="20" height="20" rx="5" fill="#1e293b" opacity="0.75" />
+                <text x="536" y="413" fill="#ffffff">P</text>
+                <rect x="316" y="514" width="20" height="20" rx="5" fill="#1e293b" opacity="0.75" />
+                <text x="326" y="527" fill="#ffffff">P</text>
+              </g>
+
+              <!-- ===== میادین و ورودی‌ها ===== -->
+              <g class="map-building" onclick="selectBuilding('melal')" id="b-melal" filter="url(#card-shadow)">
+                <circle cx="378" cy="342" r="24" fill="#10b981" stroke="#ffffff" stroke-width="3" />
+                <circle cx="378" cy="342" r="16" fill="#059669" />
+                <text x="378" y="346" fill="#ffffff" font-size="9.5" font-weight="800" text-anchor="middle">میدان ملل</text>
+              </g>
+
+              <g class="map-building" onclick="selectBuilding('shohada_sq')" id="b-shohada_sq" filter="url(#card-shadow)">
+                <circle cx="569" cy="262" r="22" fill="#14b8a6" stroke="#ffffff" stroke-width="2.5" />
+                <circle cx="569" cy="262" r="15" fill="#0f766e" />
+                <text x="569" y="259" fill="#ffffff" font-size="7.5" font-weight="800" text-anchor="middle">میدان شهدای</text>
+                <text x="569" y="270" fill="#ccfbf1" font-size="7.5" font-weight="800" text-anchor="middle">گمنام</text>
+              </g>
+
+              <g class="map-building" onclick="selectBuilding('gate1')" id="b-gate1" filter="url(#card-shadow)">
+                <rect x="780" y="538" width="122" height="36" rx="12" fill="#0f172a" />
+                <text x="841" y="560" fill="#ffffff" font-size="11" font-weight="800" text-anchor="middle">سردر ورودی اصلی</text>
+              </g>
+
+              <g class="map-building" onclick="selectBuilding('gate2')" id="b-gate2" filter="url(#card-shadow)">
+                <rect x="76" y="540" width="134" height="34" rx="10" fill="#334155" />
+                <text x="143" y="561" fill="#ffffff" font-size="10.5" font-weight="800" text-anchor="middle">درب ۲ (سرویس‌ها)</text>
+              </g>
+
+              <!-- ===== بخش شرقی و جنوب شرقی (علوم پایه، علوم تحقیقات، پویش، رشد، فنی) ===== -->
+              <g class="map-building active" onclick="selectBuilding('science')" id="b-science" filter="url(#card-shadow)">
+                <rect x="654" y="406" width="152" height="74" rx="15" fill="url(#grad-science)" />
+                <rect x="664" y="413" width="132" height="17" rx="6" fill="#ffffff" fill-opacity="0.14" />
+                <text x="730" y="425" fill="#bfdbfe" font-size="9" font-weight="700" text-anchor="middle">مقصد ریاضی محض</text>
+                <text x="730" y="449" fill="#ffffff" font-size="13" font-weight="900" text-anchor="middle">دانشکده علوم پایه</text>
+                <text x="730" y="467" fill="#dbeafe" font-size="9.5" font-weight="600" text-anchor="middle">خیابان قلم • ورودی اصلی</text>
+              </g>
+
+              <g class="map-building" onclick="selectBuilding('islamic_sci')" id="b-islamic_sci" filter="url(#card-shadow)">
+                <rect x="654" y="486" width="152" height="42" rx="11" fill="#1e40af" />
+                <text x="730" y="505" fill="#ffffff" font-size="10" font-weight="800" text-anchor="middle">دانشکده علوم و</text>
+                <text x="730" y="520" fill="#dbeafe" font-size="10" font-weight="700" text-anchor="middle">تحقیقات اسلامی</text>
+              </g>
+
+              <g class="map-building" onclick="selectBuilding('pooyesh')" id="b-pooyesh" filter="url(#card-shadow)">
+                <rect x="554" y="462" width="66" height="40" rx="10" fill="#0d9488" />
+                <text x="587" y="480" fill="#ffffff" font-size="9.5" font-weight="800" text-anchor="middle">ساختمان</text>
+                <text x="587" y="494" fill="#ccfbf1" font-size="9.5" font-weight="800" text-anchor="middle">پویش</text>
+              </g>
+
+              <g class="map-building" onclick="selectBuilding('roshd')" id="b-roshd" filter="url(#card-shadow)">
+                <rect x="554" y="508" width="66" height="40" rx="10" fill="#0f766e" />
+                <text x="587" y="526" fill="#ffffff" font-size="9.5" font-weight="800" text-anchor="middle">ساختمان</text>
+                <text x="587" y="540" fill="#ccfbf1" font-size="9.5" font-weight="800" text-anchor="middle">رشد</text>
+              </g>
+
+              <g class="map-building" onclick="selectBuilding('buffet')" id="b-buffet" filter="url(#card-shadow)">
+                <rect x="630" y="294" width="54" height="30" rx="9" fill="#f59e0b" />
+                <text x="657" y="313" fill="#ffffff" font-size="10" font-weight="900" text-anchor="middle">بوفه</text>
+              </g>
+
+              <g class="map-building" onclick="selectBuilding('eng')" id="b-eng" filter="url(#card-shadow)">
+                <rect x="686" y="316" width="126" height="66" rx="14" fill="url(#grad-eng)" />
+                <text x="749" y="346" fill="#ffffff" font-size="12" font-weight="800" text-anchor="middle">دانشکده فنی</text>
+                <text x="749" y="364" fill="#e0f2fe" font-size="11" font-weight="700" text-anchor="middle">و مهندسی</text>
+              </g>
+
+              <g class="map-building" onclick="selectBuilding('eng2')" id="b-eng2" filter="url(#card-shadow)">
+                <rect x="820" y="316" width="74" height="66" rx="12" fill="#0369a1" />
+                <text x="857" y="345" fill="#ffffff" font-size="9.5" font-weight="800" text-anchor="middle">فنی و</text>
+                <text x="857" y="361" fill="#e0f2fe" font-size="9.5" font-weight="800" text-anchor="middle">مهندسی ۲</text>
+              </g>
+
+              <!-- ===== بخش مرکزی و شمالی (مسجد، کتابخانه، سالن اجتماعات، احمدی روشن، کشاورزی، کارگاه‌ها و ابوریحان) ===== -->
+              <g class="map-building" onclick="selectBuilding('mosque')" id="b-mosque" filter="url(#card-shadow)">
+                <rect x="522" y="332" width="94" height="60" rx="14" fill="#0d9488" />
+                <circle cx="569" cy="336" r="9" fill="#14b8a6" stroke="#ffffff" stroke-width="1.5" />
+                <text x="569" y="361" fill="#ffffff" font-size="10.5" font-weight="800" text-anchor="middle">مسجد پیامبر</text>
+                <text x="569" y="378" fill="#ccfbf1" font-size="10" font-weight="700" text-anchor="middle">اعظم (ص)</text>
+              </g>
+
+              <g class="map-building" onclick="selectBuilding('library')" id="b-library" filter="url(#card-shadow)">
+                <rect x="466" y="236" width="76" height="52" rx="12" fill="url(#grad-library)" />
+                <text x="504" y="259" fill="#ffffff" font-size="10.5" font-weight="800" text-anchor="middle">کتابخانه</text>
+                <text x="504" y="275" fill="#ede9fe" font-size="10" font-weight="700" text-anchor="middle">مرکزی</text>
+              </g>
+
+              <g class="map-building" onclick="selectBuilding('hall')" id="b-hall" filter="url(#card-shadow)">
+                <rect x="598" y="236" width="78" height="52" rx="12" fill="#4f46e5" />
+                <text x="637" y="258" fill="#ffffff" font-size="9.5" font-weight="800" text-anchor="middle">سالن اجتماعات</text>
+                <text x="637" y="274" fill="#e0e7ff" font-size="9.5" font-weight="700" text-anchor="middle">مرکزی</text>
+              </g>
+
+              <g class="map-building" onclick="selectBuilding('ahmadi_roshan')" id="b-ahmadi_roshan" filter="url(#card-shadow)">
+                <rect x="526" y="180" width="86" height="44" rx="11" fill="#6366f1" />
+                <text x="569" y="200" fill="#ffffff" font-size="9.5" font-weight="800" text-anchor="middle">ساختمان</text>
+                <text x="569" y="214" fill="#e0e7ff" font-size="9.5" font-weight="700" text-anchor="middle">احمدی روشن</text>
+              </g>
+
+              <g class="map-building" onclick="selectBuilding('agriculture')" id="b-agriculture" filter="url(#card-shadow)">
+                <rect x="522" y="114" width="94" height="42" rx="11" fill="url(#grad-agri)" />
+                <text x="569" y="133" fill="#ffffff" font-size="10" font-weight="800" text-anchor="middle">دانشکده</text>
+                <text x="569" y="148" fill="#dcfce7" font-size="10" font-weight="700" text-anchor="middle">کشاورزی</text>
+              </g>
+
+              <!-- ۴ ساختمان سمت راست سالن اجتماعات مرکزی (از چپ به راست) -->
+              <g class="map-building" onclick="selectBuilding('spec_workshop')" id="b-spec_workshop" filter="url(#card-shadow)">
+                <rect x="686" y="210" width="54" height="54" rx="10" fill="#ec4899" />
+                <text x="713" y="233" fill="#ffffff" font-size="8.5" font-weight="800" text-anchor="middle">کارگاه‌های</text>
+                <text x="713" y="248" fill="#fce7f3" font-size="8.5" font-weight="800" text-anchor="middle">تخصصی</text>
+              </g>
+
+              <g class="map-building" onclick="selectBuilding('gen_workshop')" id="b-gen_workshop" filter="url(#card-shadow)">
+                <rect x="745" y="210" width="54" height="54" rx="10" fill="#db2777" />
+                <text x="772" y="233" fill="#ffffff" font-size="8.5" font-weight="800" text-anchor="middle">کارگاه‌های</text>
+                <text x="772" y="248" fill="#fce7f3" font-size="8.5" font-weight="800" text-anchor="middle">عمومی</text>
+              </g>
+
+              <g class="map-building" onclick="selectBuilding('abureyhan')" id="b-abureyhan" filter="url(#card-shadow)">
+                <rect x="804" y="210" width="58" height="54" rx="10" fill="#9333ea" />
+                <text x="833" y="233" fill="#ffffff" font-size="8.5" font-weight="800" text-anchor="middle">ساختمان</text>
+                <text x="833" y="248" fill="#f3e8ff" font-size="9" font-weight="900" text-anchor="middle">ابوریحان</text>
+              </g>
+
+              <g class="map-building" onclick="selectBuilding('warehouse')" id="b-warehouse" filter="url(#card-shadow)">
+                <rect x="867" y="210" width="50" height="54" rx="10" fill="#64748b" />
+                <text x="892" y="233" fill="#ffffff" font-size="8.5" font-weight="800" text-anchor="middle">انبار</text>
+                <text x="892" y="248" fill="#f1f5f9" font-size="8.5" font-weight="800" text-anchor="middle">مرکزی</text>
+              </g>
+
+              <g class="map-building" onclick="selectBuilding('central')" id="b-central" filter="url(#card-shadow)">
+                <rect x="382" y="234" width="74" height="54" rx="12" fill="#475569" />
+                <text x="419" y="258" fill="#ffffff" font-size="10.5" font-weight="800" text-anchor="middle">سازمان</text>
+                <text x="419" y="274" fill="#e2e8f0" font-size="10" font-weight="700" text-anchor="middle">مرکزی</text>
+              </g>
+
+              <g class="map-building" onclick="selectBuilding('arch')" id="b-arch" filter="url(#card-shadow)">
+                <rect x="244" y="198" width="102" height="64" rx="14" fill="#e11d48" />
+                <text x="295" y="226" fill="#ffffff" font-size="11" font-weight="800" text-anchor="middle">دانشکده معماری</text>
+                <text x="295" y="244" fill="#ffe4e6" font-size="10.5" font-weight="700" text-anchor="middle">و شهرسازی</text>
+              </g>
+
+              <!-- ===== بخش غربی (سلف بهار، سلف اساتید، سلف باران، معاونت عمرانی) ===== -->
+              <g class="map-building" onclick="selectBuilding('dining')" id="b-dining" filter="url(#card-shadow)">
+                <rect x="278" y="312" width="68" height="60" rx="12" fill="url(#grad-dining)" />
+                <text x="312" y="335" fill="#ffffff" font-size="9" font-weight="900" text-anchor="middle">سالن بهار</text>
+                <text x="312" y="350" fill="#ffedd5" font-size="8.5" font-weight="800" text-anchor="middle">(سلف دختران)</text>
+              </g>
+
+              <g class="map-building" onclick="selectBuilding('staff_dining')" id="b-staff_dining" filter="url(#card-shadow)">
+                <rect x="208" y="312" width="64" height="60" rx="12" fill="#d97706" />
+                <text x="240" y="335" fill="#ffffff" font-size="8.5" font-weight="800" text-anchor="middle">سلف اساتید</text>
+                <text x="240" y="350" fill="#fef3c7" font-size="8.5" font-weight="700" text-anchor="middle">و کارکنان</text>
+              </g>
+
+              <g class="map-building" onclick="selectBuilding('baran')" id="b-baran" filter="url(#card-shadow)">
+                <rect x="136" y="312" width="66" height="60" rx="12" fill="url(#grad-dining)" />
+                <text x="169" y="335" fill="#ffffff" font-size="9" font-weight="900" text-anchor="middle">سلف باران</text>
+                <text x="169" y="350" fill="#ffedd5" font-size="8.5" font-weight="800" text-anchor="middle">(سلف پسران)</text>
+              </g>
+
+              <g class="map-building" onclick="selectBuilding('omrani')" id="b-omrani" filter="url(#card-shadow)">
+                <rect x="58" y="312" width="72" height="60" rx="12" fill="#334155" />
+                <text x="94" y="335" fill="#ffffff" font-size="8.5" font-weight="800" text-anchor="middle">ساختمان</text>
+                <text x="94" y="350" fill="#cbd5e1" font-size="8.5" font-weight="700" text-anchor="middle">معاونت عمرانی</text>
+              </g>
+
+              <!-- ===== بخش جنوبی (آینده‌پژوهی، علوم اجتماعی، ادبیات، انتشارات، سالن ورزشی) ===== -->
+              <g class="map-building" onclick="selectBuilding('social')" id="b-social" filter="url(#card-shadow)">
+                <rect x="384" y="418" width="100" height="48" rx="12" fill="#0891b2" />
+                <text x="434" y="439" fill="#ffffff" font-size="10" font-weight="800" text-anchor="middle">دانشکده</text>
+                <text x="434" y="454" fill="#cffafe" font-size="10" font-weight="700" text-anchor="middle">علوم اجتماعی</text>
+              </g>
+
+              <g class="map-building" onclick="selectBuilding('humanities')" id="b-humanities" filter="url(#card-shadow)">
+                <rect x="384" y="474" width="100" height="52" rx="12" fill="#0e7490" />
+                <text x="434" y="497" fill="#ffffff" font-size="10" font-weight="800" text-anchor="middle">دانشکده ادبیات</text>
+                <text x="434" y="513" fill="#cffafe" font-size="9.5" font-weight="700" text-anchor="middle">و علوم انسانی</text>
+              </g>
+
+              <g class="map-building" onclick="selectBuilding('publications')" id="b-publications" filter="url(#card-shadow)">
+                <rect x="492" y="440" width="48" height="72" rx="10" fill="#ca8a04" />
+                <text x="516" y="480" fill="#ffffff" font-size="9.5" font-weight="800" text-anchor="middle">انتشارات</text>
+              </g>
+
+              <g class="map-building" onclick="selectBuilding('futures')" id="b-futures" filter="url(#card-shadow)">
+                <rect x="240" y="432" width="106" height="74" rx="14" fill="#0284c7" />
+                <text x="293" y="464" fill="#ffffff" font-size="10.5" font-weight="800" text-anchor="middle">پژوهشکده</text>
+                <text x="293" y="482" fill="#e0f2fe" font-size="10.5" font-weight="800" text-anchor="middle">آینده‌پژوهی</text>
+              </g>
+
+              <g class="map-building" onclick="selectBuilding('sport')" id="b-sport" filter="url(#card-shadow)">
+                <rect x="60" y="445" width="88" height="56" rx="14" fill="#db2777" />
+                <text x="104" y="477" fill="#ffffff" font-size="11" font-weight="800" text-anchor="middle">سالن ورزشی</text>
+              </g>
+
+              <!-- پین متحرک روی ساختمان انتخاب‌شده -->
+              <g id="active-map-pin" transform="translate(730, 400)" pointer-events="none">
+                <g class="map-pin-bounce">
+                  <circle cx="0" cy="-12" r="10" fill="#f59e0b" stroke="#ffffff" stroke-width="2.5" />
+                  <circle cx="0" cy="-12" r="3.5" fill="#ffffff" />
+                  <polygon points="-5,-4 5,-4 0,4" fill="#f59e0b" />
+                </g>
+              </g>
+            </svg>
+          </div>
+
+          <!-- دکمه‌های انتخاب سریع ساختمان‌ها -->
+          <div class="flex flex-wrap gap-1.5 pt-1" id="quick-building-pills">
+            <!-- داینامیک -->
+          </div>
+        </div>
+
+        <!-- کارت اطلاعات ساختمان انتخاب‌شده -->
+        <div class="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 p-6 flex flex-col justify-between gap-6 shadow-sm">
+          <div id="building-info" class="space-y-4">
+            <!-- داینامیک -->
+          </div>
+
+          <div class="space-y-2.5 pt-4 border-t border-slate-100 dark:border-slate-800">
+            <a href="https://www.google.com/maps/search/?api=1&query=Imam+Khomeini+International+University+Qazvin" target="_blank" rel="noopener noreferrer" class="w-full py-3 px-4 rounded-2xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm flex items-center justify-center gap-2 transition-colors shadow-lg shadow-blue-600/20">
+              <i data-lucide="navigation" class="w-4 h-4"></i>
+              مسیریابی در گوگل مپ
+            </a>
+            <button onclick="switchMapMode('science')" class="w-full py-2.5 px-4 rounded-2xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 font-semibold text-xs flex items-center justify-center gap-2 transition-colors">
+              <i data-lucide="building-2" class="w-4 h-4 text-blue-500"></i>
+              مشاهده نقشه داخلی دانشکده علوم پایه
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- نمای ۲: نقشه داخلی دانشکده علوم پایه -->
+      <div id="map-view-science" class="hidden rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 p-6 space-y-6 shadow-sm">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <h3 class="text-lg font-extrabold text-slate-900 dark:text-white">راهنمای موقعیت داخلی دانشکده علوم پایه</h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400">ساختار راهروهای شرقی (کلاس‌های درسی) و راهروهای غربی (آزمایشگاه‌ها)</p>
+          </div>
+          <span class="text-xs font-bold px-3 py-1.5 rounded-xl bg-blue-50 dark:bg-blue-950 text-blue-600 dark:text-blue-300 self-start">ورودی اصلی از خیابان قلم</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="p-5 rounded-2xl bg-blue-50/70 dark:bg-blue-950/30 border border-blue-200/70 dark:border-blue-900/60 space-y-3">
+            <div class="flex items-center gap-2 font-extrabold text-blue-700 dark:text-blue-300">
+              <i data-lucide="door-open" class="w-5 h-5"></i>
+              بخش شرقی (کلاس‌های درسی)
+            </div>
+            <ul class="space-y-2 text-xs sm:text-sm text-slate-700 dark:text-slate-300">
+              <li class="p-2.5 rounded-xl bg-white dark:bg-slate-900 border border-blue-100 dark:border-slate-800">• کلاس‌های درسی — راهرو اول شرقی</li>
+              <li class="p-2.5 rounded-xl bg-white dark:bg-slate-900 border border-blue-100 dark:border-slate-800">• کلاس‌های درسی — راهرو میانی</li>
+              <li class="p-2.5 rounded-xl bg-white dark:bg-slate-900 border border-blue-100 dark:border-slate-800">• کلاس‌های درسی — راهرو سوم شرقی</li>
+              <li class="p-2.5 rounded-xl bg-white dark:bg-slate-900 border border-blue-100 dark:border-slate-800">• سالن اجتماعات دانشکده و امور دانشجویی</li>
+            </ul>
+          </div>
+
+          <div class="p-5 rounded-2xl bg-slate-100/80 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 flex flex-col items-center justify-center text-center space-y-3">
+            <div class="w-12 h-12 rounded-2xl bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 flex items-center justify-center shadow-sm">
+              <i data-lucide="arrow-up-down" class="w-6 h-6"></i>
+            </div>
+            <div class="font-extrabold text-slate-900 dark:text-white">راهرو اصلی دانشکده علوم پایه</div>
+            <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
+              محور مرکزی اتصال بخش کلاس‌های درسی (شرق) به مجتمع آزمایشگاهی و حیاط دانشکده (غرب). تابلو اعلانات گروه‌های آموزشی در همین محور قرار دارد.
+            </p>
+            <div class="px-3 py-1 rounded-full bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 text-xs font-bold">
+              ورودی اصلی دانشکده (خیابان قلم)
+            </div>
+          </div>
+
+          <div class="p-5 rounded-2xl bg-teal-50/70 dark:bg-teal-950/30 border border-teal-200/70 dark:border-teal-900/60 space-y-3">
+            <div class="flex items-center gap-2 font-extrabold text-teal-700 dark:text-teal-300">
+              <i data-lucide="flask-conical" class="w-5 h-5"></i>
+              بخش غربی (آزمایشگاه‌ها و حیاط)
+            </div>
+            <ul class="space-y-2 text-xs sm:text-sm text-slate-700 dark:text-slate-300">
+              <li class="p-2.5 rounded-xl bg-white dark:bg-slate-900 border border-teal-100 dark:border-slate-800">• آزمایشگاه‌های آموزشی — راهرو اول غربی</li>
+              <li class="p-2.5 rounded-xl bg-white dark:bg-slate-900 border border-teal-100 dark:border-slate-800">• آزمایشگاه‌های آموزشی — راهرو دوم غربی</li>
+              <li class="p-2.5 rounded-xl bg-white dark:bg-slate-900 border border-teal-100 dark:border-slate-800">• مجتمع آزمایشگاهی و آزمایشگاه‌های پژوهشی</li>
+              <li class="p-2.5 rounded-xl bg-white dark:bg-slate-900 border border-teal-100 dark:border-slate-800">• حیاط غربی دانشکده</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- نمای ۳: نقشه ماهواره‌ای گوگل مپ و تور سه‌بعدی -->
+      <div id="map-view-3d" class="hidden space-y-4">
+        <div class="rounded-3xl overflow-hidden bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-sm">
+          <div class="p-4 sm:p-5 border-b border-slate-100 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <h3 class="font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                <i data-lucide="satellite" class="w-5 h-5 text-blue-600"></i>
+                نمای ماهواره‌ای و سه‌بعدی دانشگاه در گوگل مپ
+              </h3>
+              <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">می‌توانی روی نقشه زوم کنی یا با دکمه زیر مستقیم وارد نمای سه‌بعدی Google Earth شوی.</p>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <a href="https://earth.google.com/web/search/Imam+Khomeini+International+University,+Qazvin,+Iran/@36.3228,50.0156,1350a,850d,35y,0h,45t,0r" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-l from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white text-xs font-bold shadow-md shadow-blue-600/20 transition-all">
+                <i data-lucide="box" class="w-4 h-4"></i>
+                ورود به نمای سه‌بعدی (Google Earth 3D)
+              </a>
+              <a href="https://www.google.com/maps/@36.3228,50.0156,17z/data=!3m1!1e3" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-100 text-xs font-bold transition-all">
+                <i data-lucide="external-link" class="w-4 h-4"></i>
+                باز کردن در Google Maps
+              </a>
+            </div>
+          </div>
+
+          <div class="w-full h-[420px] sm:h-[500px] bg-slate-100 dark:bg-slate-950 relative">
+            <iframe
+              title="نقشه ماهواره‌ای دانشگاه بین‌المللی امام خمینی (ره)"
+              src="https://maps.google.com/maps?q=36.3228,50.0156&t=k&z=16&ie=UTF8&iwloc=&output=embed"
+              class="w-full h-full border-0"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              sandbox="allow-scripts allow-same-origin allow-popups"
+              allowfullscreen>
+            </iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ۳. راهنمای آموزشی، ویدیو، چارت دروس و رزرو غذا ==================== -->
+    <section id="tab-guide" class="tab-section hidden fade-in space-y-8">
+      <div>
+        <h2 class="text-xl sm:text-2xl font-black text-slate-900 dark:text-white flex items-center gap-2">
+          <i data-lucide="book-open-check" class="w-6 h-6 text-blue-600"></i>
+          راهنمای آموزشی، انتخاب واحد و رزرو غذا
+        </h2>
+        <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">
+          هر آنچه برای شروع یک ترم بی‌دردسر باید بدانی؛ به همراه ویدیوی آموزشی انتخاب واحد.
+        </p>
+      </div>
+
+      <!-- بخش ویدیوی آموزش انتخاب واحد -->
+      <div class="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 p-5 sm:p-7 shadow-sm space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <div class="w-11 h-11 rounded-2xl bg-rose-50 dark:bg-rose-950/50 text-rose-600 dark:text-rose-400 flex items-center justify-center shrink-0">
+              <i data-lucide="video" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <h3 class="font-extrabold text-base sm:text-lg text-slate-900 dark:text-white">فیلم آموزشی انتخاب واحد در سامانه گلستان</h3>
+              <p class="text-xs text-slate-500 dark:text-slate-400">آموزش گام‌به‌گام ورود، جستجوی کد درس و ثبت نهایی واحدها</p>
+            </div>
+          </div>
+
+          <a href="./video.mp4" download="amoozesh-entekhab-vahed.mp4" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-200 transition-colors self-start">
+            <i data-lucide="download" class="w-3.5 h-3.5 text-blue-600"></i>
+            دانلود فیلم آموزشی
+          </a>
+        </div>
+
+        <!-- پلیر ویدیو متصل به فایل محلی video.mp4 -->
+        <div class="relative rounded-2xl overflow-hidden bg-slate-950 aspect-video flex items-center justify-center border border-slate-800">
+          <video id="course-video-player" controls playsinline preload="metadata" class="w-full h-full" src="./video.mp4" data-vstep="0" onerror="handleVideoError(this)">
+            مرورگر شما از پخش ویدیو پشتیبانی نمی‌کند.
+          </video>
+
+          <div id="video-placeholder" class="hidden text-center p-6 space-y-3 max-w-md">
+            <div class="w-16 h-16 mx-auto rounded-full bg-white/10 text-white flex items-center justify-center backdrop-blur-md border border-white/15">
+              <i data-lucide="play" class="w-7 h-7 fill-current"></i>
+            </div>
+            <h4 class="text-white font-bold text-sm sm:text-base">ویدیوی انتخاب واحد پیدا نشد</h4>
+            <p class="text-xs text-slate-400 leading-relaxed">
+              مطمئن شوید فایل ویدیو با نام دقیق <code class="text-blue-300" dir="ltr">video.mp4</code> هم‌زمان با <code class="text-blue-300" dir="ltr">index.html</code> در یک پوشه آپلود شده باشد.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- متن کامل راهنمای انتخاب واحد و حذف و اضافه -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <div class="lg:col-span-2 space-y-6">
+          <div class="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 p-6 sm:p-7 space-y-5 shadow-sm">
+            <div class="flex items-center gap-2.5">
+              <span class="w-2.5 h-7 rounded-full bg-blue-600"></span>
+              <h3 class="text-lg font-extrabold text-slate-900 dark:text-white">راهنمای انتخاب واحد و حذف و اضافه</h3>
+            </div>
+            <p class="text-sm text-slate-600 dark:text-slate-300 leading-8 text-justify">
+              انتخاب واحد یکی از مهم‌ترین مراحل هر نیمسال تحصیلی است که طی آن دانشجو درس‌هایی را که قصد دارد در طول ترم بگذراند، انتخاب و ثبت می‌کند. هر دانشجو با توجه به چارت درسی رشته، تعداد واحدهای گذرانده‌شده، پیش‌نیازها و دروس ارائه‌شده در آن نیمسال، باید برنامه درسی خود را تنظیم کند.
+            </p>
+
+            <div class="space-y-3">
+              <h4 class="font-bold text-sm text-slate-900 dark:text-white">نکاتی که پیش از انتخاب واحد باید به آن‌ها توجه کنید:</h4>
+              <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs sm:text-sm text-slate-600 dark:text-slate-300">
+                <li class="flex items-start gap-2.5 p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60">
+                  <i data-lucide="check-circle-2" class="w-4 h-4 text-blue-600 shrink-0 mt-0.5"></i>
+                  چارت درسی رشته خود را بررسی کنید و از ترتیب پیشنهادی گذراندن دروس مطلع شوید.
+                </li>
+                <li class="flex items-start gap-2.5 p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60">
+                  <i data-lucide="check-circle-2" class="w-4 h-4 text-blue-600 shrink-0 mt-0.5"></i>
+                  پیش‌نیاز و هم‌نیاز درس‌ها را پیش از ثبت بررسی کنید.
+                </li>
+                <li class="flex items-start gap-2.5 p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60">
+                  <i data-lucide="check-circle-2" class="w-4 h-4 text-blue-600 shrink-0 mt-0.5"></i>
+                  به تداخل زمانی کلاس‌ها و امتحانات توجه داشته باشید.
+                </li>
+                <li class="flex items-start gap-2.5 p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60">
+                  <i data-lucide="check-circle-2" class="w-4 h-4 text-blue-600 shrink-0 mt-0.5"></i>
+                  ظرفیت ارائه‌شده برای هر درس را بررسی کنید.
+                </li>
+                <li class="flex items-start gap-2.5 p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60">
+                  <i data-lucide="check-circle-2" class="w-4 h-4 text-blue-600 shrink-0 mt-0.5"></i>
+                  از انتخاب واحد بیش از حد مجاز خودداری کنید.
+                </li>
+                <li class="flex items-start gap-2.5 p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60">
+                  <i data-lucide="check-circle-2" class="w-4 h-4 text-blue-600 shrink-0 mt-0.5"></i>
+                  پیش از نهایی کردن انتخاب واحد، دروس ثبت‌شده را مجدداً بررسی کنید.
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 p-6 sm:p-7 space-y-4 shadow-sm">
+            <div class="flex items-center gap-2.5">
+              <span class="w-2.5 h-7 rounded-full bg-teal-500"></span>
+              <h3 class="text-lg font-extrabold text-slate-900 dark:text-white">حذف و اضافه چیست؟</h3>
+            </div>
+            <p class="text-sm text-slate-600 dark:text-slate-300 leading-8 text-justify">
+              حذف و اضافه فرصتی است که در ابتدای هر نیمسال تحصیلی و طبق تقویم آموزشی دانشگاه در اختیار دانشجویان قرار می‌گیرد تا در صورت نیاز، تغییراتی در انتخاب واحد خود ایجاد کنند. در این بازه دانشجو می‌تواند با رعایت مقررات آموزشی:
+            </p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs sm:text-sm text-slate-700 dark:text-slate-200">
+              <div class="p-3 rounded-xl bg-teal-50/70 dark:bg-teal-950/30 border border-teal-100 dark:border-teal-900/50">• درسی را که قبلاً انتخاب کرده است حذف کند.</div>
+              <div class="p-3 rounded-xl bg-teal-50/70 dark:bg-teal-950/30 border border-teal-100 dark:border-teal-900/50">• درس جدیدی به برنامه خود اضافه کند.</div>
+              <div class="p-3 rounded-xl bg-teal-50/70 dark:bg-teal-950/30 border border-teal-100 dark:border-teal-900/50">• در صورت وجود ظرفیت، گروه درسی خود را تغییر دهد.</div>
+              <div class="p-3 rounded-xl bg-teal-50/70 dark:bg-teal-950/30 border border-teal-100 dark:border-teal-900/50">• تداخل‌های احتمالی برنامه کلاسی خود را برطرف کند.</div>
+            </div>
+            <div class="p-4 rounded-2xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200/80 dark:border-amber-900/60 text-xs sm:text-sm text-amber-800 dark:text-amber-200 flex items-start gap-2.5">
+              <i data-lucide="alert-triangle" class="w-5 h-5 shrink-0 mt-0.5 text-amber-600"></i>
+              <span><strong>توجه:</strong> حذف و اضافه محدود به بازه زمانی مشخص‌شده در تقویم آموزشی دانشگاه است؛ بنابراین بهتر است پیش از پایان این مهلت، برنامه درسی خود را نهایی کنید.</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- ستون کناری: توصیه‌های مهم + راهنمای رزرو غذا -->
+        <div class="space-y-6">
+          <div class="rounded-3xl bg-gradient-to-b from-blue-600 to-indigo-700 text-white p-6 space-y-4 shadow-lg shadow-blue-600/15">
+            <h3 class="font-extrabold text-base flex items-center gap-2">
+              <i data-lucide="lightbulb" class="w-5 h-5 text-amber-300"></i>
+              توصیه‌های مهم برای ورودی‌های جدید
+            </h3>
+            <ol class="space-y-3 text-xs sm:text-sm text-blue-50 leading-relaxed">
+              <li class="flex gap-2"><span class="font-black text-amber-300">۱.</span> پیش از انتخاب واحد، حتماً با چارت درسی رشته خود آشنا شوید.</li>
+              <li class="flex gap-2"><span class="font-black text-amber-300">۲.</span> صرفاً بر اساس تعداد واحدها انتخاب نکنید؛ ترتیب گذراندن دروس و پیش‌نیازها اهمیت زیادی دارد.</li>
+              <li class="flex gap-2"><span class="font-black text-amber-300">۳.</span> برنامه هفتگی خود را به‌گونه‌ای تنظیم کنید که فرصت کافی برای مطالعه و انجام تکالیف داشته باشید.</li>
+              <li class="flex gap-2"><span class="font-black text-amber-300">۴.</span> اطلاعیه‌های آموزش دانشگاه و گروه آموزشی را به‌صورت منظم دنبال کنید.</li>
+              <li class="flex gap-2"><span class="font-black text-amber-300">۵.</span> در صورت مواجهه با مشکل آموزشی، از کارشناس آموزش یا مدیر گروه راهنمایی بگیرید.</li>
+            </ol>
+            <div class="pt-3 border-t border-white/15 text-xs font-bold text-teal-200">
+              یادتان باشد: انتخاب واحد اصولی، اولین قدم برای داشتن یک نیمسال تحصیلی موفق است.
+            </div>
+          </div>
+
+          <div class="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 p-6 space-y-4 shadow-sm">
+            <div class="flex items-center gap-2.5">
+              <div class="w-9 h-9 rounded-xl bg-emerald-50 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
+                <i data-lucide="utensils-crossed" class="w-4 h-4"></i>
+              </div>
+              <h3 class="font-extrabold text-base text-slate-900 dark:text-white">نحوه رزرو کردن غذا (سلف بهار و باران)</h3>
+            </div>
+            <ol class="space-y-2.5 text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+              <li><strong class="text-slate-900 dark:text-white">۱. ورود به سامانه:</strong> وارد سایت <a href="https://studentlife.ikiu.ac.ir/" target="_blank" rel="noopener noreferrer" class="text-blue-600 underline font-semibold">studentlife.ikiu.ac.ir</a> شوید.</li>
+              <li><strong class="text-slate-900 dark:text-white">۲. افزایش اعتبار:</strong> از بخش امور مالی، حساب تغذیه خود را آنلاین شارژ کنید.</li>
+              <li><strong class="text-slate-900 dark:text-white">۳. انتخاب وعده:</strong> در بخش رزرو غذا، هفته مورد نظر و وعده ناهار (یا شام خوابگاهی) را در سالن غذاخوری بهار (سلف دختران) یا سلف باران (سلف پسران) تیک بزنید.</li>
+              <li><strong class="text-slate-900 dark:text-white">۴. مهلت رزرو:</strong> معمولاً تا ۴۸ ساعت قبل از هر روز (یا پایان روز چهارشنبه برای هفته آینده) فرصت رزرو دارید.</li>
+              <li><strong class="text-slate-900 dark:text-white">۵. تحویل غذا:</strong> دریافت غذا در سلف فقط از طریق اسکن صورت یا داشتن بن غذا امکان‌پذیر است.</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+
+      <!-- ماژول‌های بصری قوانین آموزشی: سقف انتخاب واحد و مشروطی تحصیلی -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <!-- ماژول ۱: سقف انتخاب واحد بر اساس معدل -->
+        <div class="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 p-6 sm:p-7 shadow-sm flex flex-col justify-between gap-6">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5">
+              <div class="w-9 h-9 rounded-xl bg-blue-50 dark:bg-blue-950/60 text-blue-600 dark:text-blue-400 flex items-center justify-center">
+                <i data-lucide="bar-chart-3" class="w-5 h-5"></i>
+              </div>
+              <h3 class="font-extrabold text-base sm:text-lg text-slate-900 dark:text-white">سقف انتخاب واحد بر اساس معدل</h3>
+            </div>
+            <span class="text-[11px] font-bold px-2.5 py-1 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400">آیین‌نامه آموزشی</span>
+          </div>
+
+          <div class="space-y-6">
+            <div class="space-y-3">
+              <div class="flex items-center justify-between gap-3">
+                <div>
+                  <div class="font-extrabold text-sm sm:text-base text-emerald-600 dark:text-emerald-400">دانشجوی ممتاز (معدل الف)</div>
+                  <div class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">معدل ۱۷ تا ۲۰</div>
+                </div>
+                <div class="font-black text-xl sm:text-2xl text-emerald-600 dark:text-emerald-400 shrink-0">۲۴ واحد</div>
+              </div>
+              <div class="w-full h-2.5 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
+                <div class="h-full rounded-full bg-emerald-500" style="width: 100%;"></div>
+              </div>
+            </div>
+
+            <div class="border-t border-slate-100 dark:border-slate-800"></div>
+
+            <div class="space-y-3">
+              <div class="flex items-center justify-between gap-3">
+                <div>
+                  <div class="font-extrabold text-sm sm:text-base text-slate-900 dark:text-white">دانشجوی عادی</div>
+                  <div class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">معدل ۱۲ تا کمتر از ۱۷</div>
+                </div>
+                <div class="font-black text-xl sm:text-2xl text-slate-900 dark:text-white shrink-0">۲۰ واحد</div>
+              </div>
+              <div class="w-full h-2.5 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
+                <div class="h-full rounded-full bg-blue-500" style="width: 83%;"></div>
+              </div>
+            </div>
+
+            <div class="border-t border-slate-100 dark:border-slate-800"></div>
+
+            <div class="space-y-3">
+              <div class="flex items-center justify-between gap-3">
+                <div>
+                  <div class="font-extrabold text-sm sm:text-base text-rose-600 dark:text-rose-400">دانشجوی مشروط</div>
+                  <div class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">معدل کمتر از ۱۲</div>
+                </div>
+                <div class="font-black text-xl sm:text-2xl text-rose-600 dark:text-rose-400 shrink-0">۱۴ واحد</div>
+              </div>
+              <div class="w-full h-2.5 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
+                <div class="h-full rounded-full bg-rose-500" style="width: 58%;"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ماژول ۲: مشروطی تحصیلی -->
+        <div class="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 p-6 sm:p-7 shadow-sm flex flex-col justify-between gap-5">
+          <div class="flex items-center gap-2.5">
+            <div class="w-9 h-9 rounded-xl bg-rose-50 dark:bg-rose-950/60 text-rose-600 dark:text-rose-400 flex items-center justify-center">
+              <i data-lucide="graduation-cap" class="w-5 h-5"></i>
+            </div>
+            <h3 class="font-extrabold text-base sm:text-lg text-slate-900 dark:text-white">مشروطی تحصیلی</h3>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-950/80 border border-slate-200/70 dark:border-slate-800 text-center space-y-1.5">
+              <div class="text-xl sm:text-2xl font-black text-rose-600 dark:text-rose-400">زیر ۱۲</div>
+              <div class="text-xs font-medium text-slate-500 dark:text-slate-400">معدل مشروطی</div>
+            </div>
+            <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-950/80 border border-slate-200/70 dark:border-slate-800 text-center space-y-1.5">
+              <div class="text-xl sm:text-2xl font-black text-slate-900 dark:text-white">۱۴ واحد</div>
+              <div class="text-[11px] sm:text-xs font-medium text-slate-500 dark:text-slate-400 leading-snug">سقف معمول انتخاب واحد بعد از مشروطی</div>
+            </div>
+          </div>
+
+          <div class="space-y-3">
+            <div class="text-xs sm:text-sm font-bold text-slate-700 dark:text-slate-200">مثال‌هایی از وضعیت معدل ترمی</div>
+            <div class="space-y-3">
+              <div class="flex items-center gap-3">
+                <span class="w-12 text-xs sm:text-sm font-mono font-bold text-slate-700 dark:text-slate-200 text-left" dir="ltr">10.50</span>
+                <div class="flex-1 h-2.5 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
+                  <div class="h-full rounded-full bg-rose-500" style="width: 52.5%;"></div>
+                </div>
+                <span class="w-14 text-xs font-extrabold text-rose-600 dark:text-rose-400 text-left">مشروط</span>
+              </div>
+
+              <div class="flex items-center gap-3">
+                <span class="w-12 text-xs sm:text-sm font-mono font-bold text-slate-700 dark:text-slate-200 text-left" dir="ltr">11.99</span>
+                <div class="flex-1 h-2.5 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
+                  <div class="h-full rounded-full bg-rose-500" style="width: 59.9%;"></div>
+                </div>
+                <span class="w-14 text-xs font-extrabold text-rose-600 dark:text-rose-400 text-left">مشروط</span>
+              </div>
+
+              <div class="flex items-center gap-3">
+                <span class="w-12 text-xs sm:text-sm font-mono font-bold text-slate-700 dark:text-slate-200 text-left" dir="ltr">12.00</span>
+                <div class="flex-1 h-2.5 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
+                  <div class="h-full rounded-full bg-emerald-500" style="width: 60%;"></div>
+                </div>
+                <span class="w-14 text-xs font-extrabold text-emerald-600 dark:text-emerald-400 text-left">عادی</span>
+              </div>
+
+              <div class="flex items-center gap-3">
+                <span class="w-12 text-xs sm:text-sm font-mono font-bold text-slate-700 dark:text-slate-200 text-left" dir="ltr">16.00</span>
+                <div class="flex-1 h-2.5 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
+                  <div class="h-full rounded-full bg-emerald-500" style="width: 80%;"></div>
+                </div>
+                <span class="w-14 text-xs font-extrabold text-emerald-600 dark:text-emerald-400 text-left">عادی</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="pt-3.5 border-t border-slate-100 dark:border-slate-800 flex items-center gap-2 text-xs font-semibold text-slate-500 dark:text-slate-400">
+            <i data-lucide="info" class="w-4 h-4 text-blue-500 shrink-0"></i>
+            <span>ملاک مشروطی، معدل ترمی است، نه معدل کل.</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- بخش لیست دروس و واحدها (چارت رسمی ترمی ۱۴۰۴-۱۴۰۵ ریاضیات و کاربردها) -->
+      <div class="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 p-5 sm:p-7 space-y-6 shadow-sm">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div>
+            <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-blue-50 dark:bg-blue-950/70 text-blue-600 dark:text-blue-400 text-[11px] font-bold mb-1.5">
+              <i data-lucide="file-check-2" class="w-3.5 h-3.5"></i>
+              چارت مصوب وزارت عتف • اجرا از ۱۴۰۴-۱۴۰۵
+            </div>
+            <h3 class="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white flex items-center gap-2">
+              <i data-lucide="layers" class="w-5 h-5 text-blue-600"></i>
+              چارت ترمی کارشناسی ریاضیات و کاربردها
+            </h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">برنامه کامل ۸ نیمسال تحصیلی به همراه تعداد واحد، پیش‌نیازها و هم‌نیازها</p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-1.5 text-[11px] font-bold">
+            <span class="px-2.5 py-1.5 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900">کل دوره: ۱۴۰ واحد</span>
+            <span class="px-2.5 py-1.5 rounded-xl bg-blue-50 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300">تخصصی الزامی: ۶۸</span>
+            <span class="px-2.5 py-1.5 rounded-xl bg-teal-50 dark:bg-teal-950/60 text-teal-700 dark:text-teal-300">پایه: ۲۷</span>
+            <span class="px-2.5 py-1.5 rounded-xl bg-amber-50 dark:bg-amber-950/60 text-amber-700 dark:text-amber-300">عمومی: ۲۲</span>
+            <span class="px-2.5 py-1.5 rounded-xl bg-purple-50 dark:bg-purple-950/60 text-purple-700 dark:text-purple-300">اختیاری: ۱۸</span>
+            <span class="px-2.5 py-1.5 rounded-xl bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300">مهارتی: ۵</span>
+          </div>
+        </div>
+
+        <div class="space-y-3">
+          <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1" id="term-filter-btns">
+            <!-- داینامیک -->
+          </div>
+
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-2 border-t border-slate-100 dark:border-slate-800/80">
+            <div class="flex gap-1.5 flex-wrap" id="course-filter-btns">
+              <button onclick="filterCourses('all')" data-cat="all" class="course-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-blue-600 text-white transition-colors">همه انواع</button>
+              <button onclick="filterCourses('پایه')" data-cat="پایه" class="course-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 transition-colors">پایه</button>
+              <button onclick="filterCourses('تخصصی الزامی')" data-cat="تخصصی الزامی" class="course-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 transition-colors">تخصصی الزامی</button>
+              <button onclick="filterCourses('تخصصی اختیاری')" data-cat="تخصصی اختیاری" class="course-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 transition-colors">تخصصی اختیاری</button>
+              <button onclick="filterCourses('مهارتی اشتغال‌پذیری')" data-cat="مهارتی اشتغال‌پذیری" class="course-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 transition-colors">مهارتی</button>
+              <button onclick="filterCourses('عمومی')" data-cat="عمومی" class="course-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 transition-colors">عمومی</button>
+            </div>
+            <div id="term-units-summary" class="text-xs font-extrabold text-slate-600 dark:text-slate-300 shrink-0"></div>
+          </div>
+        </div>
+
+        <div id="courses-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+          <!-- داینامیک -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ۴. سوالات متداول گلستان ==================== -->
+    <section id="tab-faq" class="tab-section hidden fade-in space-y-6 max-w-4xl mx-auto">
+      <div class="text-center space-y-2">
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-50 dark:bg-blue-950 text-blue-600 dark:text-blue-400 text-xs font-bold">
+          <i data-lucide="compass" class="w-3.5 h-3.5"></i>
+          راهنمای سریع سامانه گلستان
+        </span>
+        <h2 class="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white">سوالات متداول دانشجویان</h2>
+        <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">مسیرهای دقیق گزارش‌های گلستان با قابلیت کپی سریع شماره گزارش</p>
+      </div>
+
+      <div id="faq-container" class="space-y-3">
+        <!-- داینامیک -->
+      </div>
+    </section>
+
+    <!-- ==================== ۵. معرفی اساتید و اعضای هیئت علمی ==================== -->
+    <section id="tab-faculty" class="tab-section hidden fade-in space-y-6">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div>
+          <h2 class="text-xl sm:text-2xl font-black text-slate-900 dark:text-white flex items-center gap-2">
+            <i data-lucide="award" class="w-6 h-6 text-blue-600"></i>
+            اساتید و اعضای هیئت علمی گروه ریاضی محض
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">
+            دانشکده علوم پایه • دانشگاه بین‌المللی امام خمینی (ره)
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2.5">
+          <div class="relative flex-1 sm:flex-initial">
+            <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute right-3.5 top-1/2 -translate-y-1/2"></i>
+            <input type="text" id="faculty-search" maxlength="80" autocomplete="off" oninput="renderFaculty()" placeholder="جستجوی نام استاد..." class="w-full sm:w-64 pr-10 pl-4 py-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
+          </div>
+          <a href="https://sci.ikiu.ac.ir/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold transition-colors shadow-sm">
+            <i data-lucide="external-link" class="w-4 h-4"></i>
+            سایت رسمی دانشکده علوم پایه
+          </a>
+        </div>
+      </div>
+
+      <div id="faculty-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        <!-- داینامیک -->
+      </div>
+
+      <div class="p-4 rounded-2xl bg-slate-100/80 dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 text-xs text-slate-500 dark:text-slate-400 flex items-center gap-3">
+        <i data-lucide="info" class="w-5 h-5 text-blue-500 shrink-0"></i>
+        <span>لیست کامل و به‌روز اعضای هیئت علمی، ساعات مشاوره و ایمیل‌های دانشگاهی در وب‌سایت رسمی دانشکده علوم پایه (<a href="https://sci.ikiu.ac.ir/" target="_blank" rel="noopener noreferrer" class="text-blue-600 dark:text-blue-400 font-semibold underline">sci.ikiu.ac.ir</a>) قابل مشاهده است.</span>
+      </div>
+    </section>
+
+    <!-- ==================== ۶. معرفی اعضای انجمن و ارتباط با ما ==================== -->
+    <section id="tab-association" class="tab-section hidden fade-in space-y-8">
+      <div class="text-center max-w-2xl mx-auto space-y-2">
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-indigo-50 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-400 text-xs font-bold">
+          <i data-lucide="users-round" class="w-3.5 h-3.5"></i>
+          انجمن علمی ریاضی
+        </span>
+        <h2 class="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white">اعضای انجمن علمی و ارتباط با ما</h2>
+        <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
+          هر سوالی درباره دانشگاه، انتخاب واحد، رویدادها و فعالیت‌های علمی داشتی، ما کنارت هستیم. برای مشاهده راه‌های ارتباطی روی کارت اعضا کلیک کن.
+        </p>
+      </div>
+
+      <div id="association-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 max-w-5xl mx-auto">
+        <!-- داینامیک -->
+      </div>
+    </section>
+
+    <!-- ==================== ۷. سرویس‌های رفت و آمد ==================== -->
+    <section id="tab-commute" class="tab-section hidden fade-in space-y-6">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div>
+          <h2 class="text-xl sm:text-2xl font-black text-slate-900 dark:text-white flex items-center gap-2">
+            <i data-lucide="bus" class="w-6 h-6 text-blue-600"></i>
+            سرویس‌های ایاب و ذهاب دانشگاه
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">
+            لیست کامل رانندگان، مسیرها، ساعت حرکت، پلاک و شماره تماس مستقیم
+          </p>
+        </div>
+
+        <div class="relative w-full md:w-72">
+          <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute right-3.5 top-1/2 -translate-y-1/2"></i>
+          <input type="text" id="shuttle-search" maxlength="80" autocomplete="off" oninput="renderShuttles()" placeholder="جستجوی مسیر (آزادی، صادقیه، کرج...)" class="w-full pr-10 pl-4 py-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
+        </div>
+      </div>
+
+      <!-- کارت‌های مدیریت و هماهنگی سرویس‌ها -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 flex items-center justify-between gap-3">
+          <div>
+            <div class="text-[11px] font-semibold text-slate-400">پیمانکار سرویس</div>
+            <div class="font-extrabold text-sm text-slate-900 dark:text-white mt-0.5">آقای جعفر نظرپور</div>
+            <div class="text-xs font-mono text-blue-600 dark:text-blue-400 mt-1" dir="ltr">0910 995 8359</div>
+          </div>
+          <a href="tel:09109958359" class="p-3 rounded-xl bg-blue-50 dark:bg-blue-950 text-blue-600 dark:text-blue-400 hover:bg-blue-600 hover:text-white transition-colors" aria-label="تماس با آقای نظرپور">
+            <i data-lucide="phone" class="w-4 h-4"></i>
+          </a>
+        </div>
+
+        <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 flex items-center justify-between gap-3">
+          <div>
+            <div class="text-[11px] font-semibold text-slate-400">هماهنگی از دانشگاه به تهران</div>
+            <div class="font-extrabold text-sm text-slate-900 dark:text-white mt-0.5">آقای حسن‌پناه</div>
+            <div class="text-xs font-mono text-emerald-600 dark:text-emerald-400 mt-1" dir="ltr">0912 382 1746</div>
+          </div>
+          <a href="tel:09123821746" class="p-3 rounded-xl bg-emerald-50 dark:bg-emerald-950 text-emerald-600 dark:text-emerald-400 hover:bg-emerald-600 hover:text-white transition-colors" aria-label="تماس با آقای حسن‌پناه">
+            <i data-lucide="phone" class="w-4 h-4"></i>
+          </a>
+        </div>
+
+        <a href="https://t.me/qazvinemamkhomeini" target="_blank" rel="noopener noreferrer" class="p-4 rounded-2xl bg-gradient-to-l from-sky-500 to-blue-600 text-white flex items-center justify-between gap-3 hover:shadow-lg hover:shadow-sky-500/25 transition-all">
+          <div>
+            <div class="text-[11px] font-semibold text-sky-100">کانال تلگرام مدیریت سرویس‌ها</div>
+            <div class="font-extrabold text-sm mt-0.5">اطلاع‌رسانی لحظه‌ای سرویس‌ها</div>
+            <div class="text-xs text-sky-100 font-mono mt-1" dir="ltr">@qazvinemamkhomeini</div>
+          </div>
+          <div class="p-3 rounded-xl bg-white/15 backdrop-blur-md">
+            <i data-lucide="send" class="w-4 h-4"></i>
+          </div>
+        </a>
+      </div>
+
+      <!-- نکته مهم بین‌راهی -->
+      <div class="p-4 rounded-2xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-900/60 text-xs sm:text-sm text-amber-900 dark:text-amber-200 flex items-center gap-3">
+        <i data-lucide="alert-circle" class="w-5 h-5 text-amber-600 shrink-0"></i>
+        <span><strong>نکته مهم:</strong> دانشجویان محترم می‌توانند مسیر بین‌راهی را با همه رانندگان <u>به‌جز آقای کیانی</u> هماهنگ نمایند.</span>
+      </div>
+
+      <!-- لیست کارت‌های سرویس -->
+      <div id="shuttles-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <!-- داینامیک -->
+      </div>
+    </section>
+
+  </main>
+
+  <!-- فوتر مینیمال -->
+  <footer class="mt-auto border-t border-slate-200/80 dark:border-slate-800/80 bg-white/60 dark:bg-slate-950/60 backdrop-blur-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500 dark:text-slate-400">
+      <div class="flex items-center gap-2 text-center sm:text-right">
+        <span class="w-2 h-2 rounded-full bg-blue-600 shrink-0"></span>
+        <span>طراحی و ساخت با همکاری <strong class="text-slate-800 dark:text-slate-200">مهدیار نقی‌زاده</strong> (مسئول آموزش) و <strong class="text-slate-800 dark:text-slate-200">درسا بوداقی</strong> (دبیر انجمن)</span>
+      </div>
+      <div class="font-medium">انجمن علمی ریاضی • دانشگاه بین‌المللی امام خمینی (ره)</div>
+    </div>
+  </footer>
+
+  <!-- مودال نمایش اطلاعات تماس اعضای انجمن -->
+  <div id="contact-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/60 backdrop-blur-sm" onclick="closeModal(event)">
+    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl max-w-sm w-full p-6 shadow-2xl space-y-5 fade-in" onclick="event.stopPropagation()">
+      <div class="flex items-start justify-between">
+        <div class="flex items-center gap-3">
+          <div id="modal-avatar" class="w-12 h-12 rounded-2xl bg-blue-100 dark:bg-blue-950 text-blue-700 dark:text-blue-300 font-black text-lg flex items-center justify-center"></div>
+          <div>
+            <h3 id="modal-name" class="font-extrabold text-base text-slate-900 dark:text-white"></h3>
+            <p id="modal-role" class="text-xs text-slate-500 dark:text-slate-400"></p>
+          </div>
+        </div>
+        <button onclick="hideModal()" class="p-1.5 rounded-xl text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <div id="modal-bio" class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed hidden"></div>
+
+      <div id="modal-actions" class="space-y-2.5">
+        <!-- داینامیک -->
+      </div>
+    </div>
+  </div>
+
+  <!-- نوتیفیکیشن Toast -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300 translate-y-3">
+    <div class="px-4 py-2.5 rounded-2xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-xs font-bold shadow-xl flex items-center gap-2">
+      <i data-lucide="check-circle" class="w-4 h-4 text-emerald-400 dark:text-emerald-600"></i>
+      <span id="toast-text">کپی شد!</span>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // تابع امنیتی ضد XSS (Escape کردن محتوای متنی)
+    // =========================================================================
+    function escapeHtml(value) {
+      return String(value ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    // =========================================================================
+    // داده‌های اصلی اپلیکیشن
+    // =========================================================================
+    const NAV_ITEMS = [
+      { id: 'home', label: 'خانه', icon: 'home' },
+      { id: 'map', label: 'نقشه دانشگاه', icon: 'map-pinned' },
+      { id: 'guide', label: 'راهنمای آموزشی', icon: 'book-open-check' },
+      { id: 'faq', label: 'سوالات متداول', icon: 'help-circle' },
+      { id: 'faculty', label: 'اساتید', icon: 'award' },
+      { id: 'association', label: 'انجمن علمی', icon: 'users-round' },
+      { id: 'commute', label: 'سرویس‌ها', icon: 'bus' }
+    ];
+
+    const BUILDINGS = {
+      science: {
+        name: 'دانشکده علوم پایه',
+        tag: 'مقصد اصلی ریاضی محض',
+        location: 'خیابان قلم • ورودی اصلی دانشکده',
+        desc: 'محل برگزاری کلاس‌های گروه ریاضی محض، فیزیک، شیمی و زیست‌شناسی، دفاتر اساتید، آموزش دانشکده و مجتمع آزمایشگاهی.',
+        pin: [730, 400],
+        tips: ['دفتر گروه ریاضی در طبقه اداری دانشکده قرار دارد.', 'برای دیدن راهروهای کلاس‌ها روی «دانشکده علوم پایه» کلیک کن.']
+      },
+      islamic_sci: {
+        name: 'دانشکده علوم و تحقیقات اسلامی',
+        tag: 'دانشکده',
+        location: 'پشت دانشکده علوم پایه • خیابان قلم',
+        desc: 'این دانشکده دقیقاً پشت دانشکده علوم پایه قرار گرفته و میزبان کلاس‌ها و گروه‌های علوم و معارف اسلامی است.',
+        pin: [730, 480],
+        tips: ['دسترسی بسیار راحتی از کنار دانشکده علوم پایه دارد.']
+      },
+      pooyesh: {
+        name: 'ساختمان پویش',
+        tag: 'علمی، فرهنگی و معاونتی',
+        location: 'پشت دانشکده علوم پایه و علوم تحقیقات (آن سوی خیابان)',
+        desc: 'ساختمان پویش در کنار ساختمان رشد قرار دارد و معمولاً محل انجام فعالیت‌های علمی، فرهنگی و امور معاونتی دانشگاه است.',
+        pin: [587, 456],
+        tips: ['در صورت نیاز به پیگیری برنامه‌های علمی و فرهنگی می‌توانید به این ساختمان مراجعه کنید.']
+      },
+      roshd: {
+        name: 'ساختمان رشد',
+        tag: 'علمی، فرهنگی و معاونتی',
+        location: 'پشت دانشکده علوم پایه و علوم تحقیقات (کنار ساختمان پویش)',
+        desc: 'ساختمان رشد در جوار ساختمان پویش قرار دارد و برای انجام امور علمی، فرهنگی، پژوهشی و معاونتی استفاده می‌شود.',
+        pin: [587, 502],
+        tips: ['دسترسی مستقیم از خیابان قلم و جنوب دانشکده علوم پایه دارد.']
+      },
+      eng: {
+        name: 'دانشکده فنی و مهندسی',
+        tag: 'دانشکده',
+        location: 'شمال دانشکده علوم پایه',
+        desc: 'یکی از بزرگ‌ترین دانشکده‌های پردیس شامل رشته‌های مهندسی کامپیوتر، برق، عمران، مکانیک و صنایع.',
+        pin: [749, 310],
+        tips: ['بوفه دانشجویی دقیقاً در گوشه بالا-چپ این دانشکده قرار دارد.', 'ساختمان فنی و مهندسی ۲ درست پشت این دانشکده است.']
+      },
+      eng2: {
+        name: 'دانشکده فنی و مهندسی ۲',
+        tag: 'دانشکده',
+        location: 'پشت دانشکده فنی و مهندسی (ضلع شرقی)',
+        desc: 'ساختمان دوم دانشکده فنی و مهندسی که دقیقاً در پشت ساختمان اصلی فنی و مهندسی قرار گرفته و میزبان برخی کلاس‌ها و آزمایشگاه‌های مهندسی است.',
+        pin: [857, 310],
+        tips: ['دسترسی مستقیم از کنار دانشکده فنی و مهندسی دارد.']
+      },
+      buffet: {
+        name: 'بوفه دانشجویی',
+        tag: 'رفاهی و تغذیه',
+        location: 'چسبیده به ضلع بالا-چپ دانشکده فنی و مهندسی',
+        desc: 'بوفه دانشگاه برای تهیه نوشیدنی، خوراکی، میان‌وعده و ساندویچ در فواصل بین کلاس‌ها.',
+        pin: [657, 288],
+        tips: ['به دانشکده علوم پایه، فنی و مهندسی و مسجد بسیار نزدیک است.']
+      },
+      mosque: {
+        name: 'مسجد پیامبر اعظم (ص)',
+        tag: 'فرهنگی و مذهبی',
+        location: 'مرکز پردیس • جنوب میدان شهدای گمنام',
+        desc: 'مسجد مرکزی دانشگاه، محل برگزاری نماز جماعت، مراسم‌های فرهنگی و برخی رویدادهای دانشجویی.',
+        pin: [569, 326],
+        tips: ['دقیقاً بین دانشکده علوم پایه و میدان شهدای گمنام قرار دارد.']
+      },
+      shohada_sq: {
+        name: 'میدان شهدای گمنام',
+        tag: 'میدان مرکزی',
+        location: 'شمال مسجد پیامبر اعظم (ص)',
+        desc: 'میدان شهدای گمنام در مرکز بخش شمالی پردیس قرار دارد؛ سمت چپ آن کتابخانه مرکزی، سمت راست سالن اجتماعات مرکزی و در ضلع شمالی آن ساختمان احمدی روشن واقع شده است.',
+        pin: [569, 236],
+        tips: ['نقطه کلیدی برای پیدا کردن کتابخانه، سالن اجتماعات و کارگاه‌هاست.']
+      },
+      library: {
+        name: 'کتابخانه مرکزی',
+        tag: 'پژوهشی و مطالعه',
+        location: 'سمت چپ (غرب) میدان شهدای گمنام',
+        desc: 'شامل سالن‌های مطالعه آرام، مخزن کتاب‌های مرجع، پایان‌نامه‌ها و بخش عضویت و امانت کتاب.',
+        pin: [504, 230],
+        tips: ['برای امانت گرفتن کتاب باید کارت دانشجویی فعال داشته باشی.']
+      },
+      hall: {
+        name: 'سالن اجتماعات مرکزی',
+        tag: 'رویدادها و همایش‌ها',
+        location: 'سمت راست (شرق) میدان شهدای گمنام',
+        desc: 'محل برگزاری جشن ورودی‌های جدید، همایش‌های علمی، دهه ریاضیات و سمینارهای دانشگاهی.',
+        pin: [637, 230],
+        tips: ['بیشتر رویدادهای بزرگ انجمن‌های علمی در این سالن برگزار می‌شود.']
+      },
+      ahmadi_roshan: {
+        name: 'ساختمان احمدی روشن',
+        tag: 'آموزشی و پژوهشی',
+        location: 'ضلع شمالی میدان شهدای گمنام',
+        desc: 'ساختمان احمدی روشن در ضلع شمالی میدان شهدای گمنام و بین کتابخانه و سالن اجتماعات قرار دارد.',
+        pin: [569, 174],
+        tips: ['پشت این ساختمان و آن سوی خیابان، دانشکده کشاورزی واقع شده است.']
+      },
+      agriculture: {
+        name: 'دانشکده کشاورزی',
+        tag: 'دانشکده',
+        location: 'شمال پردیس • آن سوی خیابان پشت ساختمان احمدی روشن',
+        desc: 'دانشکده کشاورزی و منابع طبیعی که در بخش شمالی پردیس و پشت ساختمان احمدی روشن قرار دارد.',
+        pin: [569, 108],
+        tips: ['از خیابان شمالی پشت ساختمان احمدی روشن به آن دسترسی دارید.']
+      },
+      spec_workshop: {
+        name: 'کارگاه‌های تخصصی',
+        tag: 'کارگاه و آزمایشگاه',
+        location: 'خیابان دانش • اولین ساختمان بعد از سالن اجتماعات مرکزی',
+        desc: 'مجموعه کارگاه‌های تخصصی و فنی دانشگاه در ضلع شرقی سالن اجتماعات مرکزی.',
+        pin: [713, 204],
+        tips: ['سمت چپ مجموعه کارگاه‌ها و دقیقاً بعد از سالن اجتماعات مرکزی قرار دارد.']
+      },
+      gen_workshop: {
+        name: 'کارگاه‌های عمومی',
+        tag: 'کارگاه آموزشی',
+        location: 'خیابان دانش • بین کارگاه‌های تخصصی و ساختمان ابوریحان',
+        desc: 'محل برگزاری واحدهای کارگاهی عمومی رشته‌های مختلف دانشگاه.',
+        pin: [772, 204],
+        tips: ['بین کارگاه‌های تخصصی و ساختمان ابوریحان واقع شده است.']
+      },
+      abureyhan: {
+        name: 'ساختمان ابوریحان',
+        tag: 'کلاس‌های دروس عمومی',
+        location: 'خیابان دانش • بین کارگاه‌های عمومی و انبار مرکزی',
+        desc: 'یکی از ساختمان‌های مهم آموزشی که معمولاً بسیاری از کلاس‌های دروس عمومی در آن ارائه می‌شود.',
+        pin: [833, 204],
+        tips: ['اگر در برنامه هفتگی گلستان نام «ابوریحان» را دیدی، کلاس در همین ساختمان است.']
+      },
+      warehouse: {
+        name: 'انبار مرکزی',
+        tag: 'پشتیبانی و اداری',
+        location: 'انتهای شرقی خیابان دانش • بعد از ساختمان ابوریحان',
+        desc: 'انبار مرکزی دانشگاه در ضلع شرقی ساختمان ابوریحان.',
+        pin: [892, 204],
+        tips: ['آخرین ساختمان در ردیف کارگاه‌ها و ساختمان ابوریحان است.']
+      },
+      central: {
+        name: 'سازمان مرکزی',
+        tag: 'اداری و ستادی',
+        location: 'غرب کتابخانه مرکزی • شمال میدان ملل',
+        desc: 'محل استقرار ریاست دانشگاه، معاونت آموزشی کل، امور مالی و اداری و صدور مدارک رسمی.',
+        pin: [419, 228],
+        tips: ['معمولاً کارهای روزمره آموزشی ابتدا از آموزش دانشکده پیگیری می‌شود.']
+      },
+      arch: {
+        name: 'دانشکده معماری و شهرسازی',
+        tag: 'دانشکده',
+        location: 'شمال غربی میدان ملل',
+        desc: 'شامل آتلیه‌های طراحی معماری، شهرسازی و فضاهای نمایشگاهی آثار دانشجویی.',
+        pin: [295, 192],
+        tips: ['فاصله کمی تا سالن غذاخوری بهار (سلف دختران) و سلف باران دارد.']
+      },
+      dining: {
+        name: 'سالن غذاخوری بهار (سلف دختران)',
+        tag: 'رفاهی و تغذیه',
+        location: 'غرب میدان ملل • روبه‌روی سلف اساتید و کارکنان',
+        desc: 'سالن غذاخوری بهار (سلف دختران) دانشگاه برای سرو ناهار و شام دانشجویان دختر.',
+        pin: [312, 306],
+        tips: ['دریافت غذا در سلف فقط از طریق اسکن صورت یا داشتن بن غذا امکان‌پذیر است.', 'رزرو غذا از سامانه studentlife.ikiu.ac.ir انجام می‌شود.']
+      },
+      staff_dining: {
+        name: 'سلف اساتید و کارکنان',
+        tag: 'رفاهی و تغذیه',
+        location: 'روبه‌روی سالن غذاخوری بهار • بین سلف بهار و سلف باران',
+        desc: 'سالن غذاخوری ویژه اساتید و کارکنان دانشگاه که در اولین گام روبه‌روی سلف بهار و پیش از سلف باران قرار دارد.',
+        pin: [240, 306],
+        tips: ['بین سالن غذاخوری بهار (دختران) و سلف باران (پسران) واقع شده است.']
+      },
+      baran: {
+        name: 'سلف باران (سلف پسران)',
+        tag: 'رفاهی و تغذیه',
+        location: 'بعد از سلف اساتید و کارکنان • غرب میدان ملل',
+        desc: 'سلف باران (سلف پسران) دانشگاه برای سرو ناهار و شام دانشجویان پسر.',
+        pin: [169, 306],
+        tips: ['دریافت غذا در سلف فقط از طریق اسکن صورت یا داشتن بن غذا امکان‌پذیر است.', 'رزرو غذا از سامانه studentlife.ikiu.ac.ir انجام می‌شود.']
+      },
+      omrani: {
+        name: 'ساختمان معاونت عمرانی',
+        tag: 'اداری و فنی',
+        location: 'غرب سلف باران (سلف پسران)',
+        desc: 'ساختمان معاونت عمرانی و فنی دانشگاه که کمی آن‌سوتر از سلف باران (سلف پسران) قرار دارد.',
+        pin: [94, 306],
+        tips: ['در منتهی‌الیه غربی بلوار سلف‌ها واقع شده است.']
+      },
+      social: {
+        name: 'دانشکده علوم اجتماعی',
+        tag: 'دانشکده',
+        location: 'جنوب میدان ملل • بالای دانشکده ادبیات و علوم انسانی',
+        desc: 'محل برگزاری کلاس‌ها و گروه‌های آموزشی رشته علوم اجتماعی و برخی دروس عمومی.',
+        pin: [434, 412],
+        tips: ['ساختمان انتشارات دقیقاً در سمت راست این دانشکده قرار دارد.']
+      },
+      humanities: {
+        name: 'دانشکده ادبیات و علوم انسانی',
+        tag: 'دانشکده',
+        location: 'زیر دانشکده علوم اجتماعی • شمال خیابان خلیج فارس جنوبی',
+        desc: 'محل برگزاری کلاس‌های علوم انسانی و بسیاری از دروس عمومی دانشگاه.',
+        pin: [434, 468],
+        tips: ['دقیقاً زیر دانشکده علوم اجتماعی و کنار انتشارات واقع شده است.']
+      },
+      publications: {
+        name: 'انتشارات',
+        tag: 'چاپ و تکثیر',
+        location: 'سمت راست دانشکده‌های علوم اجتماعی و ادبیات',
+        desc: 'ساختمان انتشارات دانشگاه؛ دانشجویان می‌توانند کارهای چاپ، پرینت، کپی و تهیه جزوات درسی را در اینجا انجام دهند.',
+        pin: [516, 434],
+        tips: ['بهترین مکان داخل دانشگاه برای کارهای چاپ و تکثیر جزوه است.']
+      },
+      futures: {
+        name: 'پژوهشکده آینده‌پژوهی',
+        tag: 'پذیرش و پژوهش',
+        location: 'آن سوی خیابان سمت چپ دانشکده‌های علوم اجتماعی و ادبیات',
+        desc: 'پژوهشکده آینده‌پژوهی دانشگاه که معمولاً بخش مهمی از کارهای ثبت‌نام و ورود به دانشگاه دانشجویان در آن انجام می‌شود.',
+        pin: [293, 426],
+        tips: ['برای امور اولیه ورود به دانشگاه و پذیرش معمولاً به این ساختمان هدایت می‌شوید.']
+      },
+      sport: {
+        name: 'سالن ورزشی',
+        tag: 'ورزشی و تفریحی',
+        location: 'جنوب غربی پردیس • نزدیک درب ۲',
+        desc: 'محل برگزاری کلاس‌های تربیت بدنی و ورزش ۱ و سانس‌های ورزشی دانشجویان.',
+        pin: [104, 439],
+        tips: ['برای کلاس‌های تربیت بدنی کفش ورزشی مناسب همراه داشته باش.']
+      },
+      melal: {
+        name: 'میدان ملل',
+        tag: 'نشانه اصلی پردیس',
+        location: 'مرکز ارتباطی پردیس دانشگاه',
+        desc: 'مهم‌ترین میدان داخلی دانشگاه که مسیر دانشکده‌ها، سازمان مرکزی و سالن‌های غذاخوری بهار و باران از آن منشعب می‌شود.',
+        pin: [378, 312],
+        tips: ['بهترین نقطه قرار ملاقات و آدرس‌دهی داخل دانشگاه است.']
+      },
+      gate1: {
+        name: 'سردر ورودی اصلی',
+        tag: 'ورودی دانشگاه',
+        location: 'ضلع جنوب شرقی • بلوار غدیر',
+        desc: 'ورودی اصلی دانشگاه بین‌المللی امام خمینی (ره) و نزدیک‌ترین مسیر پیاده به دانشکده علوم پایه.',
+        pin: [841, 532],
+        tips: ['از سردر اصلی تا دانشکده علوم پایه حدود ۳ تا ۵ دقیقه پیاده‌روی است.']
+      },
+      gate2: {
+        name: 'درب ۲ (ورودی سرویس‌ها)',
+        tag: 'حمل‌ونقل',
+        location: 'ضلع جنوب غربی • بلوار غدیر',
+        desc: 'مسیر تردد سرویس‌های دانشجویی و نزدیک به سالن ورزشی و سالن‌های غذاخوری بهار و باران.',
+        pin: [143, 534],
+        tips: ['محل سوار و پیاده شدن بسیاری از سرویس‌های ایاب و ذهاب است.']
+      }
+    };
+
+    // چارت رسمی کارشناسی ریاضیات و کاربردها (اجرا از ۱۴۰۴-۱۴۰۵ — ۱۴۰ واحد)
+    const COURSES = [
+      // نیمسال اول (۱۸ واحد)
+      { term: 1, name: 'ریاضیات عمومی ۱', units: 4, category: 'پایه', pre: 'ندارد', co: 'ندارد' },
+      { term: 1, name: 'آزمایشگاه ریاضی ۱', units: 1, category: 'پایه', pre: 'ندارد', co: 'ریاضیات عمومی ۱', practical: true },
+      { term: 1, name: 'مبانی ریاضی مقدماتی', units: 2, category: 'پایه', pre: 'ندارد', co: 'ندارد' },
+      { term: 1, name: 'مبانی ترکیبیات', units: 4, category: 'تخصصی الزامی', pre: 'ندارد', co: 'ندارد' },
+      { term: 1, name: 'آمار و احتمال مقدماتی', units: 3, category: 'پایه', pre: 'ندارد', co: 'ندارد' },
+      { term: 1, name: 'مهارت‌های نرم شغلی', units: 2, category: 'مهارتی اشتغال‌پذیری', pre: 'ندارد', co: 'ندارد' },
+      { term: 1, name: 'انسان در اسلام', units: 2, category: 'عمومی', pre: 'ندارد', co: 'ندارد' },
+
+      // نیمسال دوم (۱۹ واحد)
+      { term: 2, name: 'ریاضیات عمومی ۲', units: 4, category: 'پایه', pre: 'ریاضیات عمومی ۱', co: 'ندارد' },
+      { term: 2, name: 'مبانی علوم ریاضی', units: 4, category: 'تخصصی الزامی', pre: 'مبانی ریاضی مقدماتی', co: 'ندارد' },
+      { term: 2, name: 'مبانی ماتریس‌ها و جبر خطی', units: 4, category: 'تخصصی الزامی', pre: 'مبانی ریاضی مقدماتی و ریاضیات عمومی ۱', co: 'ندارد' },
+      { term: 2, name: 'مبانی کامپیوتر و برنامه‌سازی', units: 3, category: 'پایه', pre: 'ندارد', co: 'ندارد' },
+      { term: 2, name: 'دروس عمومی', units: 4, category: 'عمومی', pre: 'ندارد', co: 'ندارد' },
+
+      // نیمسال سوم (۱۹ واحد)
+      { term: 3, name: 'ریاضیات عمومی ۳', units: 3, category: 'پایه', pre: 'ریاضیات عمومی ۲', co: 'ندارد' },
+      { term: 3, name: 'مبانی جبر', units: 4, category: 'تخصصی الزامی', pre: 'مبانی علوم ریاضی', co: 'ندارد' },
+      { term: 3, name: 'معادلات دیفرانسیل', units: 3, category: 'پایه', pre: 'ریاضیات عمومی ۱', co: 'ندارد' },
+      { term: 3, name: 'مبانی آنالیز ریاضی', units: 4, category: 'تخصصی الزامی', pre: 'مبانی علوم ریاضی و ریاضیات عمومی ۱', co: 'ندارد' },
+      { term: 3, name: 'برنامه‌سازی پیشرفته', units: 3, category: 'تخصصی الزامی', pre: 'مبانی کامپیوتر و برنامه‌سازی', co: 'ندارد' },
+      { term: 3, name: 'دروس عمومی', units: 2, category: 'عمومی', pre: 'ندارد', co: 'ندارد' },
+
+      // نیمسال چهارم (۱۹ واحد)
+      { term: 4, name: 'آنالیز ریاضی', units: 4, category: 'تخصصی الزامی', pre: 'مبانی آنالیز ریاضی و ریاضیات عمومی ۲', co: 'ندارد' },
+      { term: 4, name: 'جبر ۱', units: 4, category: 'تخصصی الزامی', pre: 'مبانی جبر', co: 'ندارد' },
+      { term: 4, name: 'مبانی آنالیز عددی', units: 4, category: 'تخصصی الزامی', pre: 'مبانی کامپیوتر و برنامه‌سازی و ریاضیات عمومی ۱', co: 'ندارد' },
+      { term: 4, name: 'فیزیک عمومی ۱', units: 3, category: 'پایه', pre: 'ندارد', co: 'ندارد' },
+      { term: 4, name: 'آزمایشگاه فیزیک ۱', units: 1, category: 'پایه', pre: 'ندارد', co: 'فیزیک عمومی ۱', practical: true },
+      { term: 4, name: 'کاربینی', units: 1, category: 'مهارتی اشتغال‌پذیری', pre: 'ندارد', co: 'ندارد', practical: true },
+      { term: 4, name: 'دروس عمومی', units: 2, category: 'عمومی', pre: 'ندارد', co: 'ندارد' },
+
+      // نیمسال پنجم (۱۹ واحد)
+      { term: 5, name: 'مبانی هندسه دیفرانسیل', units: 4, category: 'تخصصی الزامی', pre: 'ریاضیات عمومی ۲', co: 'ندارد' },
+      { term: 5, name: 'توپولوژی عمومی', units: 4, category: 'تخصصی الزامی', pre: 'مبانی آنالیز ریاضی', co: 'ندارد' },
+      { term: 5, name: 'تحقیق در عملیات', units: 4, category: 'تخصصی الزامی', pre: 'مبانی ماتریس‌ها و جبر خطی', co: 'ندارد' },
+      { term: 5, name: 'جبر خطی', units: 4, category: 'تخصصی الزامی', pre: 'مبانی ماتریس‌ها و جبر خطی', co: 'ندارد' },
+      { term: 5, name: 'دروس عمومی', units: 3, category: 'عمومی', pre: 'ندارد', co: 'ندارد' },
+
+      // نیمسال ششم (۱۹ واحد)
+      { term: 6, name: 'توابع مختلط', units: 4, category: 'تخصصی الزامی', pre: 'مبانی آنالیز ریاضی', co: 'ندارد' },
+      { term: 6, name: 'جبر خطی عددی', units: 4, category: 'تخصصی الزامی', pre: 'مبانی آنالیز عددی و مبانی ماتریس‌ها و جبر خطی', co: 'ندارد' },
+      { term: 6, name: 'هندسه دیفرانسیل ۱', units: 3, category: 'تخصصی الزامی', pre: 'مبانی هندسه دیفرانسیل و توپولوژی عمومی', co: 'ندارد' },
+      { term: 6, name: 'مبانی کنترل و حساب تغییرات', units: 3, category: 'تخصصی الزامی', pre: 'معادلات دیفرانسیل', co: 'ندارد' },
+      { term: 6, name: 'ساختمان داده‌ها و الگوریتم‌ها', units: 3, category: 'تخصصی الزامی', pre: 'برنامه‌سازی پیشرفته', co: 'ندارد' },
+      { term: 6, name: 'دروس عمومی', units: 2, category: 'عمومی', pre: 'ندارد', co: 'ندارد' },
+
+      // نیمسال هفتم (۱۵ واحد)
+      { term: 7, name: 'درس تخصصی اختیاری ۱', units: 3, category: 'تخصصی اختیاری', pre: 'مطابق سرفصل', co: 'ندارد' },
+      { term: 7, name: 'درس تخصصی اختیاری ۲', units: 3, category: 'تخصصی اختیاری', pre: 'مطابق سرفصل', co: 'ندارد' },
+      { term: 7, name: 'درس تخصصی اختیاری ۳', units: 3, category: 'تخصصی اختیاری', pre: 'مطابق سرفصل', co: 'ندارد' },
+      { term: 7, name: 'درس تخصصی اختیاری ۴', units: 3, category: 'تخصصی اختیاری', pre: 'مطابق سرفصل', co: 'ندارد' },
+      { term: 7, name: 'دروس عمومی', units: 3, category: 'عمومی', pre: 'ندارد', co: 'ندارد' },
+
+      // نیمسال هشتم (۱۲ واحد)
+      { term: 8, name: 'کارآموزی', units: 2, category: 'مهارتی اشتغال‌پذیری', pre: 'حداقل ۱۲۸ ساعت عملی', co: 'ندارد', practical: true },
+      { term: 8, name: 'درس تخصصی اختیاری ۵', units: 3, category: 'تخصصی اختیاری', pre: 'مطابق سرفصل', co: 'ندارد' },
+      { term: 8, name: 'درس تخصصی اختیاری ۶', units: 3, category: 'تخصصی اختیاری', pre: 'مطابق سرفصل', co: 'ندارد' },
+      { term: 8, name: 'دروس عمومی', units: 4, category: 'عمومی', pre: 'ندارد', co: 'ندارد' }
+    ];
+
+    const FAQS = [
+      {
+        q: 'از کجا بفهمیم چه درس‌هایی را باید انتخاب کنیم؟',
+        reportCode: '272',
+        path: 'سامانه گلستان ← گزارش‌های آموزش ← دانشجو ← تطبیق و رتبه ← تطبیق دروس دانشجو برای فارغ‌التحصیلی ← مشاهده گزارش',
+        a: 'برای اطلاع از وضعیت دروس گذرانده‌شده و دروسی که همچنان باید برای تکمیل دوره کارشناسی بگذرانید، می‌توانید از گزارش تطبیق دروس در سامانه گلستان استفاده کنید. با مشاهده گزارش ۲۷۲ متوجه می‌شوید چه درس‌هایی را گذرانده‌اید و چه درس‌هایی باقی مانده‌اند.'
+      },
+      {
+        q: 'از کجا بفهمیم چه درس‌هایی در ترم جاری ارائه شده‌اند؟',
+        reportCode: null,
+        path: 'سامانه گلستان ← آموزش ← گزارش‌های آموزش ← دروس ارائه‌شده در نیمسال جاری',
+        a: 'برای اطلاع از دروس ارائه‌شده در هر نیمسال، باید در سامانه گلستان به بخش مشاهده دروس ارائه‌شده مراجعه کنید و درس‌ها، گروه‌های درسی، ظرفیت و زمان‌بندی کلاس‌ها را بررسی کنید.'
+      },
+      {
+        q: 'چند واحد باید انتخاب کنیم؟',
+        reportCode: null,
+        path: null,
+        a: 'تعداد واحدهای مجاز انتخابی به وضعیت تحصیلی دانشجو و مقررات آموزشی بستگی دارد (دانشجوی عادی تا ۲۰ واحد، معدل الف تا ۲۴ واحد و مشروط حداکثر ۱۴ واحد). پیش از انتخاب واحد، حتماً سقف و کف مجاز واحدها را طبق آخرین آیین‌نامه و اطلاعیه‌های آموزش دانشگاه بررسی کنید.'
+      },
+      {
+        q: 'از کجا می‌توانم معدلم را مشاهده کنم؟',
+        reportCode: null,
+        path: 'سامانه گلستان ← آموزش ← اطلاعات جامع دانشجو',
+        a: 'برای مشاهده معدل کل، معدل نیمسال و اطلاعات تحصیلی خود می‌توانید از بخش «اطلاعات جامع دانشجو» در سامانه گلستان اقدام کنید. در این بخش تمامی نمرات ثبت‌شده و وضعیت معدل شما قابل مشاهده است.'
+      },
+      {
+        q: 'از کجا می‌توانم برنامه هفتگی خود را مشاهده کنم؟',
+        reportCode: '78',
+        path: 'سامانه گلستان ← گزارش‌های آموزش ← دانشجو ← اطلاعات ثبت‌نام و امتحان ← برنامه هفتگی دانشجو',
+        a: 'برای مشاهده برنامه هفتگی کلاس‌ها، ساعت برگزاری دروس، محل کلاس‌ها و گروه‌های انتخاب‌شده از گزارش شماره ۷۸ استفاده کنید. نکته: پس از انجام انتخاب واحد یا حذف و اضافه، برنامه هفتگی خود را مجدداً بررسی کنید تا از آخرین تغییرات احتمالی مطلع شوید.'
+      }
+    ];
+
+    const FACULTY = [
+      {
+        name: 'دکتر علی آبکار',
+        role: 'مدیر گروه ریاضیات و کاربردها',
+        phone: '02833901386',
+        phoneDisplay: '(۰۲۸) ۳۳۹۰۱۳۸۶',
+        email: 'abkar@sci.ikiu.ac.ir',
+        photoFile: 'faculty-abkar.webp',
+        isHead: true
+      },
+      {
+        name: 'دکتر علی بهتوئی',
+        role: 'عضو هیئت علمی گروه ریاضی محض',
+        phone: '02833901390',
+        phoneDisplay: '(۰۲۸) ۳۳۹۰۱۳۹۰',
+        email: 'a.behtoei@sci.ikiu.ac.ir',
+        photoFile: 'faculty-behtoei.webp'
+      },
+      {
+        name: 'دکتر قدرت‌اله فصیحی رامندی',
+        role: 'عضو هیئت علمی گروه ریاضی محض',
+        phone: '02833901389',
+        phoneDisplay: '(۰۲۸) ۳۳۹۰۱۳۸۹',
+        email: 'fasihi@sci.ikiu.ac.ir',
+        photoFile: 'faculty-fasihi-ramandi.webp'
+      },
+      {
+        name: 'دکتر شاهرود اعظمی',
+        role: 'عضو هیئت علمی گروه ریاضی محض',
+        phone: '02833901321',
+        phoneDisplay: '(۰۲۸) ۳۳۹۰۱۳۲۱',
+        email: 'azami@sci.ikiu.ac.ir',
+        photoFile: 'faculty-azami.webp'
+      },
+      {
+        name: 'دکتر مهدی انبارلویی',
+        role: 'عضو هیئت علمی گروه ریاضی محض',
+        phone: '02833901383',
+        phoneDisplay: '(۰۲۸) ۳۳۹۰۱۳۸۳',
+        email: 'm.anbarloei@sci.ikiu.ac.ir',
+        photoFile: 'faculty-anbarloei.webp'
+      },
+      {
+        name: 'دکتر شیرویه پیروی چشناسر',
+        role: 'عضو هیئت علمی گروه ریاضی محض',
+        phone: '02833901258',
+        phoneDisplay: '(۰۲۸) ۳۳۹۰۱۲۵۸',
+        email: 'shppayrovi@sci.ikiu.ac.ir',
+        photoFile: 'faculty-payrovi.webp'
+      },
+      {
+        name: 'دکتر مرتضی اویسی‌ها',
+        role: 'عضو هیئت علمی گروه ریاضی محض',
+        phone: '02833901201',
+        phoneDisplay: '(۰۲۸) ۳۳۹۰۱۲۰۱',
+        email: 'oveisiha@sci.ikiu.ac.ir',
+        photoFile: 'faculty-oveisiha.webp'
+      },
+      {
+        name: 'دکتر سجاد محمود رباطی',
+        role: 'عضو هیئت علمی گروه ریاضی محض',
+        phone: '02833901221',
+        phoneDisplay: '(۰۲۸) ۳۳۹۰۱۲۲۱',
+        email: 'mahmoodrobati@sci.ikiu.ac.ir',
+        photoFile: 'faculty-robati.webp'
+      },
+      {
+        name: 'دکتر ابراهیم وطن‌دوست',
+        role: 'عضو هیئت علمی گروه ریاضی محض',
+        phone: '02833901202',
+        phoneDisplay: '(۰۲۸) ۳۳۹۰۱۲۰۲',
+        email: 'vatandoost@sci.ikiu.ac.ir',
+        photoFile: 'faculty-vatandoost.webp'
+      },
+      {
+        name: 'دکتر رضا میرزایی',
+        role: 'عضو هیئت علمی گروه ریاضی محض',
+        phone: '02833901258',
+        phoneDisplay: '(۰۲۸) ۳۳۹۰۱۲۵۸',
+        email: 'r.mirzaie@sci.ikiu.ac.ir',
+        photoFile: 'faculty-mirzaei.webp'
+      },
+      {
+        name: 'دکتر عبدالرحمن رازانی',
+        role: 'عضو هیئت علمی گروه ریاضی محض',
+        phone: '02833901391',
+        phoneDisplay: '(۰۲۸) ۳۳۹۰۱۳۹۱',
+        email: 'razani@sci.ikiu.ac.ir',
+        photoFile: 'faculty-razani.webp'
+      }
+    ];
+
+    const ASSOCIATION = [
+      {
+        name: 'درسا بوداقی',
+        role: 'دبیر انجمن',
+        badge: 'دبیر انجمن علمی ریاضی',
+        telegram: '@Dboodaghi',
+        phone: '09011489099',
+        bio: 'دبیر انجمن علمی ریاضی دانشگاه بین‌المللی امام خمینی (ره). برای هماهنگی برنامه‌ها و طرح سوالات کلی انجمن می‌توانید از طریق تلگرام یا تماس در ارتباط باشید.',
+        featured: true
+      },
+      {
+        name: 'مهدیار نقی‌زاده',
+        role: 'مسئول آموزش',
+        badge: 'مسئول آموزش • فعال حوزه کامپیوتر',
+        telegram: '@Phenomenaam',
+        phone: null,
+        bio: 'مسئول آموزش انجمن علمی ریاضی و فعال حوزه کامپیوتر. هماهنگی کارگاه‌ها، دوره‌های آموزشی و راهنمایی درسی دانشجویان.',
+        featured: true
+      },
+      {
+        name: 'مهیار فتحی',
+        role: 'نائب دبیر',
+        telegram: null,
+        phone: null,
+        bio: 'نائب دبیر انجمن علمی ریاضی و همراه تیم اجرایی در برنامه‌های دانشجویی.'
+      },
+      {
+        name: 'مهربان احمدیان',
+        role: 'مسئول روابط عمومی',
+        telegram: '@imhrban',
+        phone: null,
+        bio: 'مسئول روابط عمومی و اطلاع‌رسانی رویدادها و اخبار انجمن علمی ریاضی.'
+      },
+      {
+        name: 'آوین امیدی',
+        role: 'مسئول امور مالی',
+        telegram: null,
+        phone: null,
+        bio: 'مدیریت امور مالی و پشتیبانی بودجه رویدادها و کارگاه‌های انجمن.'
+      },
+      {
+        name: 'نازنین رضایی',
+        role: 'مسئول نشریه',
+        telegram: null,
+        phone: null,
+        bio: 'مسئول نشریه علمی انجمن ریاضی و هماهنگی مقالات و محتوای علمی.'
+      },
+      {
+        name: 'ملیکا بهشتی',
+        role: 'مسئول هماهنگی و رویدادها',
+        telegram: null,
+        phone: null,
+        bio: 'همکاری در برنامه‌ریزی، اجرا و هماهنگی رویدادهای علمی و دانشجویی.'
+      },
+      {
+        name: 'آوید رادان',
+        role: 'مسئول پژوهش و مستندسازی',
+        telegram: null,
+        phone: null,
+        bio: 'همکاری در مستندسازی فعالیت‌ها و پشتیبانی پژوهش‌های دانشجویی انجمن.'
+      }
+    ];
+
+    const SHUTTLES = [
+      {
+        id: 1,
+        driver: 'مرتضی رسولی',
+        route: 'سرویس آزادی - ایران فیلم',
+        plateLeft: '79',
+        plateLetter: 'ع',
+        plateRight: '748',
+        plateCity: '57',
+        station: 'خیابان آزادی روبه‌روی ایران فیلم',
+        time: '۰۵:۰۰ الی ۰۵:۳۰',
+        phone: '09361087534'
+      },
+      {
+        id: 2,
+        driver: 'مهدی کیانی',
+        route: 'سرویس صادقیه',
+        plateLeft: '79',
+        plateLetter: 'ع',
+        plateRight: '717',
+        plateCity: '27',
+        station: 'فلکه دوم صادقیه',
+        time: '۰۵:۰۰ الی ۰۵:۱۵',
+        phone: '09358323746',
+        noIntermediate: true
+      },
+      {
+        id: 3,
+        driver: 'مهدی کیانی',
+        route: 'سرویس گلشهر',
+        plateLeft: '79',
+        plateLetter: 'ع',
+        plateRight: '991',
+        plateCity: '77',
+        station: 'مترو گلشهر، جنب تالار رضا، کنار دکه',
+        time: '۰۵:۴۵ الی ۰۶:۰۰',
+        phone: '09358323746',
+        noIntermediate: true
+      },
+      {
+        id: 4,
+        driver: 'روح‌اله بهتویی',
+        route: 'سرویس اندیشه - شهریار',
+        plateLeft: '79',
+        plateLetter: 'ع',
+        plateRight: '971',
+        plateCity: '91',
+        station: 'شهریار، اول ولیعصر، میدان فرمانداری، فاز ۱ اندیشه، مارلیک به سمت فردیس',
+        time: '۰۴:۴۵ الی ...',
+        phone: '09365806532'
+      },
+      {
+        id: 5,
+        driver: 'امیر محبتی',
+        route: 'سرویس آزادی - ایران فیلم',
+        plateLeft: '79',
+        plateLetter: 'ع',
+        plateRight: '147',
+        plateCity: '62',
+        station: 'خیابان آزادی روبه‌روی ایران فیلم',
+        time: '۰۵:۰۰ الی ۰۵:۱۵',
+        phone: '09191818570'
+      },
+      {
+        id: 6,
+        driver: 'فرشید پرهیزکار',
+        route: 'آزادی اول جناح، هواپیمایی معراج',
+        plateLeft: '79',
+        plateLetter: 'ع',
+        plateRight: '296',
+        plateCity: '46',
+        station: 'پل فردیس، گلشهر، هشتگرد، نظرآباد، آبیک',
+        time: '۰۵:۰۰ الی ۰۵:۱۵',
+        phone: '09125819811'
+      },
+      {
+        id: 7,
+        driver: 'سید حسن میرقدسی',
+        route: 'سرویس پل فردیس',
+        plateLeft: '79',
+        plateLetter: 'ع',
+        plateRight: '396',
+        plateCity: '48',
+        station: 'ترمینال کرج، مهرشهر، حصارک، هشتگرد',
+        time: '۰۶:۰۰',
+        phone: '09126821309'
+      },
+      {
+        id: 8,
+        driver: 'حسن نصیری',
+        route: 'سرویس آزادی، ایران فیلم',
+        plateLeft: '79',
+        plateLetter: 'ع',
+        plateRight: '137',
+        plateCity: '93',
+        station: 'خیابان آزادی، روبه‌روی ایران فیلم',
+        time: '۰۵:۰۰ الی ۰۵:۱۵',
+        phone: '09122810075'
+      }
+    ];
+
+    // =========================================================================
+    // وضعیت جاری اپلیکیشن
+    // =========================================================================
+    let currentTab = 'home';
+    let currentTermFilter = 1;
+    let currentCourseCategory = 'all';
+    let toastTimer = null;
+    let detectedFacultyPrefix = null;
+
+    // =========================================================================
+    // مدیریت بارگذاری نماد انجمن علمی (تست نام‌های رایج فایل لوگو)
+    // =========================================================================
+    function handleLogoError(imgEl) {
+      if (!imgEl) return;
+      const candidates = [
+        './logo.webp',
+        './images/logo.webp'
+      ];
+      const step = parseInt(imgEl.dataset.lstep || '0', 10);
+
+      if (step < candidates.length) {
+        imgEl.dataset.lstep = String(step + 1);
+        imgEl.src = candidates[step];
+      } else {
+        imgEl.classList.add('hidden');
+        const fallback = imgEl.nextElementSibling;
+        if (fallback) {
+          fallback.classList.remove('hidden');
+          fallback.classList.add('flex');
+        }
+      }
+    }
+
+    // =========================================================================
+    // مدیریت خطای ویدیو (تست مسیرهای جایگزین قبل از نمایش پیام نبود ویدیو)
+    // =========================================================================
+    function handleVideoError(videoEl) {
+      if (!videoEl) return;
+      const fallbacks = ['./Video.mp4', './video.MP4', '/video.mp4', './videos/video.mp4'];
+      const step = parseInt(videoEl.dataset.vstep || '0', 10);
+
+      if (step < fallbacks.length) {
+        videoEl.dataset.vstep = String(step + 1);
+        videoEl.src = fallbacks[step];
+        videoEl.load();
+      } else {
+        videoEl.classList.add('hidden');
+        const placeholder = document.getElementById('video-placeholder');
+        if (placeholder) placeholder.classList.remove('hidden');
+      }
+    }
+
+    // =========================================================================
+    // مدیریت هوشمند و سریع بارگذاری عکس اساتید (حذف درخواست‌های اضافی 404)
+    // =========================================================================
+    function getFacultyCandidateUrls(filename) {
+      // All faculty images use ASCII filenames in /images to avoid URL-encoding issues.
+      return ['./images/' + filename];
+    }
+
+    function handleFacultyImgLoad(imgEl) {
+      if (!imgEl || detectedFacultyPrefix) return;
+      const src = imgEl.getAttribute('src') || '';
+      if (src.startsWith('./images/')) detectedFacultyPrefix = './images/';
+      else if (src.startsWith('./pro-names/')) detectedFacultyPrefix = './pro-names/';
+      else if (src.startsWith('./')) detectedFacultyPrefix = './';
+    }
+
+    function handleFacultyImgError(imgEl) {
+      if (!imgEl) return;
+      const filename = imgEl.dataset.filename || '';
+      const candidates = getFacultyCandidateUrls(filename);
+      const step = parseInt(imgEl.dataset.step || '0', 10) + 1;
+
+      if (step < candidates.length) {
+        imgEl.dataset.step = String(step);
+        imgEl.src = candidates[step];
+      } else {
+        imgEl.classList.add('hidden');
+        const fallbackEl = imgEl.nextElementSibling;
+        if (fallbackEl) fallbackEl.classList.remove('hidden');
+      }
+    }
+
+    // =========================================================================
+    // ناوبری و تم
+    // =========================================================================
+    function renderNavigation() {
+      const desktopNav = document.getElementById('desktop-nav');
+      const mobilePills = document.getElementById('mobile-pills-nav');
+      const mobileDrawer = document.getElementById('mobile-drawer');
+
+      if (desktopNav) {
+        desktopNav.innerHTML = NAV_ITEMS.map(item => {
+          const active = item.id === currentTab;
+          return `
+            <button onclick="switchTab('${item.id}')" class="px-3.5 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 ${
+              active
+                ? 'bg-white dark:bg-slate-800 text-blue-600 dark:text-blue-400 shadow-sm'
+                : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+            }">
+              <i data-lucide="${item.icon}" class="w-3.5 h-3.5"></i>
+              ${escapeHtml(item.label)}
+            </button>
+          `;
+        }).join('');
+      }
+
+      if (mobilePills) {
+        mobilePills.innerHTML = NAV_ITEMS.map(item => {
+          const active = item.id === currentTab;
+          return `
+            <button onclick="switchTab('${item.id}')" class="shrink-0 px-3 py-1.5 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 border ${
+              active
+                ? 'bg-blue-600 text-white border-blue-600 shadow-sm'
+                : 'bg-slate-100/80 dark:bg-slate-900 text-slate-600 dark:text-slate-300 border-slate-200/70 dark:border-slate-800'
+            }">
+              <i data-lucide="${item.icon}" class="w-3.5 h-3.5"></i>
+              ${escapeHtml(item.label)}
+            </button>
+          `;
+        }).join('');
+      }
+
+      if (mobileDrawer) {
+        mobileDrawer.innerHTML = NAV_ITEMS.map(item => {
+          const active = item.id === currentTab;
+          return `
+            <button onclick="switchTab('${item.id}'); toggleMobileMenu(false);" class="w-full px-3.5 py-2.5 rounded-xl text-sm font-bold transition-all flex items-center gap-2.5 ${
+              active
+                ? 'bg-blue-50 dark:bg-blue-950/60 text-blue-600 dark:text-blue-400'
+                : 'text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-900'
+            }">
+              <i data-lucide="${item.icon}" class="w-4 h-4"></i>
+              ${escapeHtml(item.label)}
+            </button>
+          `;
+        }).join('');
+      }
+
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function switchTab(tabId) {
+      const validIds = NAV_ITEMS.map(n => n.id);
+      if (!validIds.includes(tabId)) return;
+
+      currentTab = tabId;
+      document.querySelectorAll('.tab-section').forEach(sec => sec.classList.add('hidden'));
+      const target = document.getElementById(`tab-${tabId}`);
+      if (target) target.classList.remove('hidden');
+
+      renderNavigation();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function toggleMobileMenu(forceState) {
+      const drawer = document.getElementById('mobile-drawer');
+      if (!drawer) return;
+      if (typeof forceState === 'boolean') {
+        drawer.classList.toggle('hidden', !forceState);
+      } else {
+        drawer.classList.toggle('hidden');
+      }
+    }
+
+    function toggleTheme() {
+      const isDark = document.documentElement.classList.toggle('dark');
+      try {
+        localStorage.setItem('ikiu_theme', isDark ? 'dark' : 'light');
+      } catch (_) {}
+      if (window.lucide) lucide.createIcons();
+    }
+
+    // =========================================================================
+    // نقشه تعاملی دانشگاه
+    // =========================================================================
+    function switchMapMode(mode) {
+      const validModes = ['campus', 'science', '3d'];
+      if (!validModes.includes(mode)) return;
+
+      validModes.forEach(m => {
+        const view = document.getElementById(`map-view-${m}`);
+        const btn = document.getElementById(`map-btn-${m}`);
+        if (view) view.classList.toggle('hidden', m !== mode);
+        if (btn) {
+          if (m === mode) {
+            btn.className = 'px-3.5 py-2 rounded-xl text-xs font-bold transition-all bg-white dark:bg-slate-800 text-blue-600 dark:text-blue-400 shadow-sm flex items-center gap-1';
+          } else {
+            btn.className = 'px-3.5 py-2 rounded-xl text-xs font-bold transition-all text-slate-600 dark:text-slate-400 flex items-center gap-1';
+          }
+        }
+      });
+
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function selectBuilding(id) {
+      if (!Object.prototype.hasOwnProperty.call(BUILDINGS, id)) return;
+      const b = BUILDINGS[id];
+
+      document.querySelectorAll('.map-building').forEach(el => el.classList.remove('active'));
+      const activeEl = document.getElementById(`b-${id}`);
+      if (activeEl) activeEl.classList.add('active');
+
+      const pin = document.getElementById('active-map-pin');
+      if (pin && Array.isArray(b.pin)) {
+        pin.setAttribute('transform', `translate(${b.pin[0]}, ${b.pin[1]})`);
+      }
+
+      const infoBox = document.getElementById('building-info');
+      if (infoBox) {
+        infoBox.innerHTML = `
+          <div class="space-y-3">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-50 dark:bg-blue-950/70 text-blue-600 dark:text-blue-400 text-xs font-bold">
+              <i data-lucide="map-pin" class="w-3.5 h-3.5"></i>
+              ${escapeHtml(b.tag)}
+            </span>
+            <h3 class="text-xl font-black text-slate-900 dark:text-white">${escapeHtml(b.name)}</h3>
+            <div class="text-xs font-semibold text-slate-500 dark:text-slate-400 flex items-center gap-1.5">
+              <i data-lucide="compass" class="w-4 h-4 text-blue-500 shrink-0"></i>
+              ${escapeHtml(b.location)}
+            </div>
+            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">${escapeHtml(b.desc)}</p>
+          </div>
+          <div class="space-y-2 pt-2">
+            <div class="text-xs font-extrabold text-slate-800 dark:text-slate-200">نکات کاربردی:</div>
+            <ul class="space-y-2">
+              ${b.tips.map(t => `
+                <li class="text-xs text-slate-600 dark:text-slate-300 bg-slate-50 dark:bg-slate-800/70 p-3 rounded-xl flex items-start gap-2">
+                  <i data-lucide="sparkles" class="w-3.5 h-3.5 text-amber-500 shrink-0 mt-0.5"></i>
+                  <span>${escapeHtml(t)}</span>
+                </li>
+              `).join('')}
+            </ul>
+          </div>
+        `;
+      }
+
+      renderQuickBuildingPills(id);
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function renderQuickBuildingPills(activeId) {
+      const container = document.getElementById('quick-building-pills');
+      if (!container) return;
+      container.innerHTML = Object.entries(BUILDINGS).map(([key, val]) => {
+        const isActive = key === activeId;
+        return `
+          <button onclick="selectBuilding('${key}')" class="px-2.5 py-1.5 rounded-xl text-[11px] font-bold transition-all ${
+            isActive
+              ? 'bg-blue-600 text-white shadow-sm'
+              : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700'
+          }">
+            ${escapeHtml(val.name)}
+          </button>
+        `;
+      }).join('');
+    }
+
+    // =========================================================================
+    // چارت درسی و فیلترها
+    // =========================================================================
+    function renderTermFilterBtns() {
+      const container = document.getElementById('term-filter-btns');
+      if (!container) return;
+      const termNames = [
+        { val: 0, label: 'همه ۸ ترم' },
+        { val: 1, label: 'ترم ۱' },
+        { val: 2, label: 'ترم ۲' },
+        { val: 3, label: 'ترم ۳' },
+        { val: 4, label: 'ترم ۴' },
+        { val: 5, label: 'ترم ۵' },
+        { val: 6, label: 'ترم ۶' },
+        { val: 7, label: 'ترم ۷' },
+        { val: 8, label: 'ترم ۸' }
+      ];
+
+      container.innerHTML = termNames.map(t => {
+        const active = t.val === currentTermFilter;
+        return `
+          <button onclick="filterByTerm(${t.val})" class="shrink-0 px-3.5 py-2 rounded-xl text-xs font-extrabold transition-all ${
+            active
+              ? 'bg-slate-900 dark:bg-white text-white dark:text-slate-900 shadow-sm'
+              : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700'
+          }">
+            ${escapeHtml(t.label)}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function filterByTerm(term) {
+      if (typeof term !== 'number' || term < 0 || term > 8) return;
+      currentTermFilter = term;
+      renderTermFilterBtns();
+      renderCourses();
+    }
+
+    function filterCourses(category) {
+      const validCats = ['all', 'پایه', 'تخصصی الزامی', 'تخصصی اختیاری', 'مهارتی اشتغال‌پذیری', 'عمومی'];
+      if (!validCats.includes(category)) return;
+      currentCourseCategory = category;
+
+      document.querySelectorAll('.course-filter-btn').forEach(btn => {
+        const isSelected = btn.dataset.cat === category;
+        btn.className = isSelected
+          ? 'course-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-blue-600 text-white transition-colors'
+          : 'course-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 transition-colors';
+      });
+
+      renderCourses();
+    }
+
+    function renderCourses() {
+      const grid = document.getElementById('courses-grid');
+      const summary = document.getElementById('term-units-summary');
+      if (!grid) return;
+
+      const filtered = COURSES.filter(c => {
+        const termMatch = currentTermFilter === 0 || c.term === currentTermFilter;
+        const catMatch = currentCourseCategory === 'all' || c.category === currentCourseCategory;
+        return termMatch && catMatch;
+      });
+
+      const totalUnits = filtered.reduce((acc, c) => acc + c.units, 0);
+      if (summary) {
+        summary.textContent = `تعداد دروس: ${filtered.length} • مجموع واحدها: ${totalUnits} واحد`;
+      }
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="col-span-full text-center py-8 text-xs text-slate-400">در این فیلتر درسی یافت نشد.</div>`;
+        return;
+      }
+
+      const catBadgeColors = {
+        'پایه': 'bg-teal-50 dark:bg-teal-950/60 text-teal-700 dark:text-teal-300',
+        'تخصصی الزامی': 'bg-blue-50 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300',
+        'تخصصی اختیاری': 'bg-purple-50 dark:bg-purple-950/60 text-purple-700 dark:text-purple-300',
+        'مهارتی اشتغال‌پذیری': 'bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300',
+        'عمومی': 'bg-amber-50 dark:bg-amber-950/60 text-amber-700 dark:text-amber-300'
+      };
+
+      grid.innerHTML = filtered.map(c => {
+        const badgeClass = catBadgeColors[c.category] || 'bg-slate-100 text-slate-700';
+        return `
+          <div class="p-4 rounded-2xl bg-slate-50/80 dark:bg-slate-950/60 border border-slate-200/80 dark:border-slate-800 flex flex-col justify-between gap-3 hover:border-blue-500/40 transition-colors">
+            <div class="flex items-start justify-between gap-2">
+              <div class="space-y-1">
+                <span class="inline-block px-2 py-0.5 rounded-lg text-[10px] font-bold ${badgeClass}">${escapeHtml(c.category)}</span>
+                <h4 class="font-extrabold text-sm text-slate-900 dark:text-white leading-snug">${escapeHtml(c.name)}</h4>
+              </div>
+              <div class="shrink-0 text-center px-2.5 py-1 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+                <div class="text-sm font-black text-blue-600 dark:text-blue-400 leading-none">${c.units}</div>
+                <div class="text-[9px] text-slate-400 mt-0.5">${c.practical ? 'عملی' : 'واحد'}</div>
+              </div>
+            </div>
+
+            <div class="pt-2 border-t border-slate-200/60 dark:border-slate-800/80 space-y-1 text-[11px] text-slate-500 dark:text-slate-400">
+              <div class="flex items-center justify-between">
+                <span>نیمسال پیشنهادی:</span>
+                <span class="font-bold text-slate-700 dark:text-slate-200">ترم ${c.term}</span>
+              </div>
+              <div>
+                <span>پیش‌نیاز: </span>
+                <span class="font-semibold text-slate-700 dark:text-slate-300">${escapeHtml(c.pre)}</span>
+              </div>
+              ${c.co && c.co !== 'ندارد' ? `
+                <div>
+                  <span>هم‌نیاز: </span>
+                  <span class="font-semibold text-emerald-600 dark:text-emerald-400">${escapeHtml(c.co)}</span>
+                </div>
+              ` : ''}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // =========================================================================
+    // سوالات متداول گلستان
+    // =========================================================================
+    function renderFaqs() {
+      const container = document.getElementById('faq-container');
+      if (!container) return;
+
+      container.innerHTML = FAQS.map((item, idx) => `
+        <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 overflow-hidden shadow-sm">
+          <button onclick="toggleFaq(${idx})" class="w-full p-5 text-right flex items-center justify-between gap-3 hover:bg-slate-50/70 dark:hover:bg-slate-800/40 transition-colors">
+            <div class="flex items-center gap-3">
+              <span class="w-8 h-8 rounded-xl bg-blue-50 dark:bg-blue-950/70 text-blue-600 dark:text-blue-400 font-black text-xs flex items-center justify-center shrink-0">${idx + 1}</span>
+              <span class="font-extrabold text-sm sm:text-base text-slate-900 dark:text-white">${escapeHtml(item.q)}</span>
+            </div>
+            <i data-lucide="chevron-down" id="faq-icon-${idx}" class="w-5 h-5 text-slate-400 transition-transform shrink-0 ${idx === 0 ? 'rotate-180' : ''}"></i>
+          </button>
+
+          <div id="faq-body-${idx}" class="${idx === 0 ? '' : 'hidden'} px-5 pb-5 pt-1 space-y-3 border-t border-slate-100 dark:border-slate-800/70">
+            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed pt-2">${escapeHtml(item.a)}</p>
+            ${item.path ? `
+              <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200/70 dark:border-slate-800 text-xs text-slate-700 dark:text-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+                <div class="leading-relaxed">
+                  <span class="font-bold text-blue-600 dark:text-blue-400">مسیر دسترسی: </span>
+                  ${escapeHtml(item.path)}
+                </div>
+                ${item.reportCode ? `
+                  <button onclick="copyText('${item.reportCode}', 'کد گزارش ${item.reportCode} کپی شد!')" class="shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs transition-colors self-start sm:self-auto">
+                    <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                    کد گزارش: ${item.reportCode}
+                  </button>
+                ` : ''}
+              </div>
+            ` : ''}
+          </div>
+        </div>
+      `).join('');
+
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function toggleFaq(idx) {
+      const body = document.getElementById(`faq-body-${idx}`);
+      const icon = document.getElementById(`faq-icon-${idx}`);
+      if (!body) return;
+      body.classList.toggle('hidden');
+      if (icon) icon.classList.toggle('rotate-180');
+    }
+
+    // =========================================================================
+    // معرفی اساتید گروه ریاضی محض
+    // =========================================================================
+    function renderFaculty() {
+      const grid = document.getElementById('faculty-grid');
+      if (!grid) return;
+      const query = (document.getElementById('faculty-search')?.value || '').trim().toLowerCase();
+
+      const filtered = FACULTY.filter(f => f.name.toLowerCase().includes(query));
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="col-span-full text-center py-10 text-sm text-slate-400">استادی با این نام یافت نشد.</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(f => {
+        const candidates = getFacultyCandidateUrls(f.photoFile);
+        const firstUrl = candidates[0] || '';
+        const initials = f.name.replace('دکتر ', '').trim().slice(0, 2);
+
+        return `
+          <div class="p-5 rounded-3xl bg-white dark:bg-slate-900 border ${
+            f.isHead
+              ? 'border-blue-500/60 ring-2 ring-blue-500/15 shadow-lg shadow-blue-500/5'
+              : 'border-slate-200/80 dark:border-slate-800 shadow-sm'
+          } flex flex-col justify-between gap-4 transition-all hover:shadow-md">
+            <div class="flex items-center gap-4">
+              <div class="w-16 h-16 rounded-2xl overflow-hidden bg-gradient-to-br from-blue-100 to-indigo-100 dark:from-blue-950 dark:to-indigo-950 shrink-0 border border-slate-200/80 dark:border-slate-700 flex items-center justify-center relative">
+                <img
+                  src="${firstUrl}"
+                  alt="${escapeHtml(f.name)}"
+                  data-filename="${escapeHtml(f.photoFile)}"
+                  data-step="0"
+                  loading="lazy"
+                  decoding="async"
+                  onload="handleFacultyImgLoad(this)"
+                  onerror="handleFacultyImgError(this)"
+                  class="w-full h-full object-cover"
+                />
+                <span class="hidden text-lg font-black text-blue-700 dark:text-blue-300">${escapeHtml(initials)}</span>
+              </div>
+              <div class="min-w-0">
+                ${f.isHead ? `<span class="inline-block px-2 py-0.5 rounded-lg bg-blue-600 text-white text-[10px] font-bold mb-1">مدیر گروه</span>` : ''}
+                <h3 class="font-extrabold text-sm sm:text-base text-slate-900 dark:text-white truncate">${escapeHtml(f.name)}</h3>
+                <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">${escapeHtml(f.role)}</p>
+              </div>
+            </div>
+
+            <div class="space-y-2 pt-3 border-t border-slate-100 dark:border-slate-800 text-xs">
+              <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-slate-50 dark:bg-slate-950/70">
+                <a href="tel:${escapeHtml(f.phone)}" class="flex items-center gap-2 text-slate-700 dark:text-slate-200 font-semibold hover:text-blue-600">
+                  <i data-lucide="phone" class="w-3.5 h-3.5 text-emerald-600"></i>
+                  <span dir="ltr">${escapeHtml(f.phoneDisplay)}</span>
+                </a>
+                <button onclick="copyText('${escapeHtml(f.phone)}', 'شماره تماس کپی شد!')" class="p-1.5 rounded-lg hover:bg-slate-200 dark:hover:bg-slate-800 text-slate-400 hover:text-slate-700 dark:hover:text-white transition-colors" aria-label="کپی شماره">
+                  <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                </button>
+              </div>
+
+              <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-slate-50 dark:bg-slate-950/70">
+                <a href="mailto:${escapeHtml(f.email)}" class="flex items-center gap-2 text-slate-700 dark:text-slate-200 font-mono text-[11px] truncate hover:text-blue-600" dir="ltr">
+                  <i data-lucide="mail" class="w-3.5 h-3.5 text-blue-600 shrink-0"></i>
+                  <span class="truncate">${escapeHtml(f.email)}</span>
+                </a>
+                <button onclick="copyText('${escapeHtml(f.email)}', 'ایمیل استاد کپی شد!')" class="p-1.5 rounded-lg hover:bg-slate-200 dark:hover:bg-slate-800 text-slate-400 hover:text-slate-700 dark:hover:text-white transition-colors shrink-0" aria-label="کپی ایمیل">
+                  <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      if (window.lucide) lucide.createIcons();
+    }
+
+    // =========================================================================
+    // معرفی اعضای انجمن علمی و مودال تماس
+    // =========================================================================
+    function renderAssociation() {
+      const grid = document.getElementById('association-grid');
+      if (!grid) return;
+
+      grid.innerHTML = ASSOCIATION.map((m, idx) => {
+        const initials = m.name.trim().slice(0, 1);
+        const hasContact = Boolean(m.telegram || m.phone);
+
+        if (m.featured) {
+          return `
+            <button onclick="openMemberModal(${idx})" class="text-right p-6 rounded-3xl bg-gradient-to-br from-blue-600/10 via-white to-indigo-600/10 dark:from-blue-950/60 dark:via-slate-900 dark:to-indigo-950/50 border-2 border-blue-500/60 dark:border-blue-500/50 shadow-lg shadow-blue-500/10 hover:scale-[1.01] transition-all flex flex-col justify-between gap-4 group">
+              <div class="flex items-center justify-between gap-3 w-full">
+                <div class="flex items-center gap-3.5">
+                  <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-blue-600 to-indigo-600 text-white font-black text-xl flex items-center justify-center shadow-md shadow-blue-600/25">
+                    ${escapeHtml(initials)}
+                  </div>
+                  <div>
+                    <h3 class="font-black text-base sm:text-lg text-slate-900 dark:text-white">${escapeHtml(m.name)}</h3>
+                    <p class="text-xs font-bold text-blue-600 dark:text-blue-400 mt-0.5">${escapeHtml(m.badge || m.role)}</p>
+                  </div>
+                </div>
+                <i data-lucide="arrow-up-left" class="w-5 h-5 text-blue-500 group-hover:-translate-x-0.5 group-hover:-translate-y-0.5 transition-transform shrink-0"></i>
+              </div>
+
+              <div class="flex items-center justify-between w-full pt-3 border-t border-blue-200/60 dark:border-blue-900/50 text-xs">
+                <span class="font-bold text-slate-600 dark:text-slate-300">${escapeHtml(m.role)}</span>
+                <span class="px-2.5 py-1 rounded-xl bg-blue-600 text-white font-bold text-[11px]">
+                  ${hasContact ? 'مشاهده اطلاعات تماس' : 'مشاهده معرفی'}
+                </span>
+              </div>
+            </button>
+          `;
+        }
+
+        return `
+          <button onclick="openMemberModal(${idx})" class="text-right p-5 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 hover:border-blue-500/50 hover:shadow-md transition-all flex flex-col justify-between gap-4 group">
+            <div class="flex items-center justify-between gap-3 w-full">
+              <div class="flex items-center gap-3.5">
+                <div class="w-12 h-12 rounded-2xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 font-extrabold text-lg flex items-center justify-center">
+                  ${escapeHtml(initials)}
+                </div>
+                <div>
+                  <h3 class="font-extrabold text-sm sm:text-base text-slate-900 dark:text-white">${escapeHtml(m.name)}</h3>
+                  <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">${escapeHtml(m.role)}</p>
+                </div>
+              </div>
+              <i data-lucide="chevron-left" class="w-4 h-4 text-slate-400 group-hover:text-blue-600 transition-colors shrink-0"></i>
+            </div>
+
+            ${hasContact ? `
+              <div class="pt-2.5 border-t border-slate-100 dark:border-slate-800 w-full flex items-center justify-between text-[11px] font-bold text-blue-600 dark:text-blue-400">
+                <span>کلیک برای مشاهده آیدی تلگرام</span>
+                <i data-lucide="send" class="w-3.5 h-3.5"></i>
+              </div>
+            ` : ''}
+          </button>
+        `;
+      }).join('');
+
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function openMemberModal(idx) {
+      if (typeof idx !== 'number' || idx < 0 || idx >= ASSOCIATION.length) return;
+      const m = ASSOCIATION[idx];
+
+      const modal = document.getElementById('contact-modal');
+      const avatar = document.getElementById('modal-avatar');
+      const nameEl = document.getElementById('modal-name');
+      const roleEl = document.getElementById('modal-role');
+      const bioEl = document.getElementById('modal-bio');
+      const actionsEl = document.getElementById('modal-actions');
+
+      if (!modal || !nameEl || !roleEl || !actionsEl) return;
+
+      avatar.textContent = m.name.trim().slice(0, 1);
+      nameEl.textContent = m.name;
+      roleEl.textContent = m.badge || m.role;
+
+      if (m.bio) {
+        bioEl.textContent = m.bio;
+        bioEl.classList.remove('hidden');
+      } else {
+        bioEl.classList.add('hidden');
+      }
+
+      let actionsHtml = '';
+      if (m.telegram) {
+        const cleanHandle = m.telegram.replace('@', '');
+        actionsHtml += `
+          <div class="flex items-center gap-2">
+            <a href="https://t.me/${encodeURIComponent(cleanHandle)}" target="_blank" rel="noopener noreferrer" class="flex-1 py-2.5 px-4 rounded-2xl bg-sky-500 hover:bg-sky-600 text-white font-bold text-xs flex items-center justify-center gap-2 transition-colors">
+              <i data-lucide="send" class="w-4 h-4"></i>
+              تلگرام: <span dir="ltr">${escapeHtml(m.telegram)}</span>
+            </a>
+            <button onclick="copyText('${escapeHtml(m.telegram)}', 'آیدی تلگرام کپی شد!')" class="p-2.5 rounded-2xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300" aria-label="کپی آیدی">
+              <i data-lucide="copy" class="w-4 h-4"></i>
+            </button>
+          </div>
+        `;
+      }
+
+      if (m.phone) {
+        actionsHtml += `
+          <div class="flex items-center gap-2">
+            <a href="tel:${escapeHtml(m.phone)}" class="flex-1 py-2.5 px-4 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs flex items-center justify-center gap-2 transition-colors">
+              <i data-lucide="phone" class="w-4 h-4"></i>
+              تماس: <span dir="ltr">${escapeHtml(m.phone)}</span>
+            </a>
+            <button onclick="copyText('${escapeHtml(m.phone)}', 'شماره تماس کپی شد!')" class="p-2.5 rounded-2xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300" aria-label="کپی شماره">
+              <i data-lucide="copy" class="w-4 h-4"></i>
+            </button>
+          </div>
+        `;
+      }
+
+      if (!actionsHtml) {
+        actionsHtml = `
+          <div class="p-3 rounded-2xl bg-slate-50 dark:bg-slate-800/70 text-xs text-slate-500 dark:text-slate-400 text-center">
+            برای ارتباط با اعضای انجمن می‌توانید از طریق دبیر انجمن یا روابط عمومی در تماس باشید.
+          </div>
+        `;
+      }
+
+      actionsEl.innerHTML = actionsHtml;
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function hideModal() {
+      const modal = document.getElementById('contact-modal');
+      if (!modal) return;
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function closeModal(event) {
+      if (event && event.target && event.target.id === 'contact-modal') {
+        hideModal();
+      }
+    }
+
+    // =========================================================================
+    // سرویس‌های رفت و آمد
+    // =========================================================================
+    function renderShuttles() {
+      const grid = document.getElementById('shuttles-grid');
+      if (!grid) return;
+      const q = (document.getElementById('shuttle-search')?.value || '').trim().toLowerCase();
+
+      const filtered = SHUTTLES.filter(s =>
+        s.route.toLowerCase().includes(q) ||
+        s.station.toLowerCase().includes(q) ||
+        s.driver.toLowerCase().includes(q)
+      );
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="col-span-full text-center py-10 text-sm text-slate-400">سرویسی با این مشخصات یافت نشد.</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(s => `
+        <div class="p-5 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-sm hover:border-blue-500/40 transition-all flex flex-col justify-between gap-4">
+          <div class="flex items-start justify-between gap-3">
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="w-6 h-6 rounded-lg bg-blue-50 dark:bg-blue-950 text-blue-600 dark:text-blue-400 font-black text-xs flex items-center justify-center">${s.id}</span>
+                <h3 class="font-extrabold text-sm sm:text-base text-slate-900 dark:text-white">${escapeHtml(s.route)}</h3>
+              </div>
+              <div class="text-xs text-slate-500 dark:text-slate-400 mt-1 flex items-center gap-1.5">
+                <i data-lucide="user" class="w-3.5 h-3.5"></i>
+                راننده: <strong class="text-slate-800 dark:text-slate-200">${escapeHtml(s.driver)}</strong>
+                ${s.noIntermediate ? `<span class="px-2 py-0.5 rounded-md bg-amber-100 dark:bg-amber-950 text-amber-700 dark:text-amber-300 text-[10px] font-bold">بدون بین‌راهی</span>` : ''}
+              </div>
+            </div>
+
+            <!-- پلاک خودرو ایران -->
+            <div class="iran-plate shrink-0" aria-label="پلاک سرویس">
+              <div class="iran-plate-flag">IR</div>
+              <div class="iran-plate-main">
+                <span>${escapeHtml(s.plateLeft)}</span>
+                <span>${escapeHtml(s.plateLetter)}</span>
+                <span>${escapeHtml(s.plateRight)}</span>
+              </div>
+              <div class="iran-plate-city">
+                <span class="text-[8px] leading-none">ایران</span>
+                <span>${escapeHtml(s.plateCity)}</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="space-y-2 text-xs text-slate-600 dark:text-slate-300 bg-slate-50 dark:bg-slate-950/70 p-3.5 rounded-2xl">
+            <div class="flex items-start gap-2">
+              <i data-lucide="map-pin" class="w-4 h-4 text-rose-500 shrink-0 mt-0.5"></i>
+              <span><strong>ایستگاه:</strong> ${escapeHtml(s.station)}</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <i data-lucide="clock" class="w-4 h-4 text-blue-500 shrink-0"></i>
+              <span><strong>ساعت حرکت:</strong> ${escapeHtml(s.time)}</span>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <a href="tel:${escapeHtml(s.phone)}" class="flex-1 py-2.5 px-4 rounded-2xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs flex items-center justify-center gap-2 transition-colors">
+              <i data-lucide="phone-call" class="w-4 h-4"></i>
+              تماس با راننده (<span dir="ltr">${escapeHtml(s.phone)}</span>)
+            </a>
+            <button onclick="copyText('${escapeHtml(s.phone)}', 'شماره راننده کپی شد!')" class="p-2.5 rounded-2xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 transition-colors" aria-label="کپی شماره راننده">
+              <i data-lucide="copy" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </div>
+      `).join('');
+
+      if (window.lucide) lucide.createIcons();
+    }
+
+    // =========================================================================
+    // کپی امن در کلیپ‌بورد (سازگار با iFrame) و Toast
+    // =========================================================================
+    function copyText(text, label = 'کپی شد!') {
+      try {
+        const tempInput = document.createElement('textarea');
+        tempInput.value = String(text);
+        tempInput.setAttribute('readonly', '');
+        tempInput.style.position = 'fixed';
+        tempInput.style.opacity = '0';
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        document.execCommand('copy');
+        document.body.removeChild(tempInput);
+        showToast(label);
+      } catch (_) {
+        showToast('امکان کپی خودکار وجود ندارد');
+      }
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      const textEl = document.getElementById('toast-text');
+      if (!toast || !textEl) return;
+
+      textEl.textContent = message;
+      toast.classList.remove('opacity-0', 'translate-y-3');
+      toast.classList.add('opacity-100', 'translate-y-0');
+
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-3');
+        toast.classList.remove('opacity-100', 'translate-y-0');
+      }, 2400);
+    }
+
+    // =========================================================================
+    // راه‌اندازی اولیه اپلیکیشن
+    // =========================================================================
+    document.addEventListener('DOMContentLoaded', () => {
+      try {
+        const savedTheme = localStorage.getItem('ikiu_theme');
+        if (savedTheme === 'dark' || (!savedTheme && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (_) {}
+
+      try {
+        renderNavigation();
+        selectBuilding('science');
+        renderTermFilterBtns();
+        renderCourses();
+        renderFaqs();
+        renderFaculty();
+        renderAssociation();
+        renderShuttles();
+        if (window.lucide) lucide.createIcons();
+      } catch (err) {
+        console.error('Initialization error:', err);
+      }
+    });
+  </script>
+</body>
+</html>
